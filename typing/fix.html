@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思作文订正打字练习</title>
+<meta name="claude:search" content="Two corrected IELTS essays, a Task 2 on technology and traditional skills and a Task 1 table on home appliances, split into twenty-four sentences, each with a Chinese translation, highlighted vocabulary notes and a typing box. As you type, every letter is checked and coloured green or red, with accuracy and progress shown. Works like a typing tutor on lined exam paper, with a recall mode that hides the English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+SC:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study desk, focused, encouraging
+   IDEA: an exam answer sheet marked with a highlighter and a red/green pen
+   PICTURE: the sentence cards themselves, letters lighting up as you type
+   COLOUR and TYPE: white paper, ink black, highlighter yellow, pen green/red; Source Serif 4 + Noto Sans SC
+   LAYOUT: one centred column of ruled cards, sticky progress strip on top */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171a);--paper:light-dark(#ffffff,#1d2024);--ink:light-dark(#1b1b1b,#ecebe6);
+--mute:light-dark(#6b6b6b,#9a9a96);--rule:light-dark(#e6e2d6,#2c3036);--hl:light-dark(#ffe866,#6b5a0a);
+--hl-ink:light-dark(#1b1b1b,#fff6c8);--ok:light-dark(#1f8a4c,#5fd38f);--ok-bg:light-dark(#e3f6ea,#173426);
+--bad:light-dark(#d1302a,#ff7b72);--bad-bg:light-dark(#fde3e1,#3d1b1a);--focus:light-dark(#2457d6,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Serif 4","Noto Sans SC",Georgia,serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:36px 0 18px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);font-family:"Noto Sans SC",sans-serif;font-size:15px;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.meter{flex:1 1 220px;height:10px;background:var(--rule);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{font:600 14px "Noto Sans SC",sans-serif;white-space:nowrap}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+button,.chk{font:600 14px "Noto Sans SC",sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:22px 0 60px;display:grid;gap:22px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:20px 22px 18px;position:relative;
+background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 14px}
+.card.done{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-bg)}
+.no{font:600 13px "Noto Sans SC",sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.no b{color:var(--ok)}
+.en{font-size:19px;line-height:32px;margin:0}
+.en mark{background:var(--hl);color:var(--hl-ink);padding:0 2px;border-radius:3px;font-weight:600}
+.zh{font-family:"Noto Sans SC",sans-serif;font-size:15.5px;line-height:32px;margin:2px 0 8px;color:var(--ink);opacity:.85}
+.voc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 14px;padding:0;list-style:none}
+.voc li{font:14px/1.4 "Noto Sans SC",sans-serif;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 8px}
+.voc li b{font-family:"Source Serif 4",serif}
+.voc li.key b{background:var(--hl);color:var(--hl-ink);padding:0 3px;border-radius:2px}
+.note{font:14px/1.5 "Noto Sans SC",sans-serif;color:var(--mute);border-left:3px solid var(--hl);padding:2px 0 2px 10px;margin:-6px 0 14px}
+textarea{width:100%;font:16px/1.6 "JetBrains Mono",ui-monospace,monospace;padding:10px 12px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);resize:vertical;min-height:72px}
+textarea::placeholder{color:var(--mute);font-family:"Noto Sans SC",sans-serif}
+.chkline{font:15px/1.9 "JetBrains Mono",ui-monospace,monospace;margin:10px 0 6px;word-break:break-word;white-space:pre-wrap}
+.chkline span{color:var(--mute);opacity:.55}
+.chkline .g{color:var(--ok);opacity:1}
+.chkline .r{color:var(--bad);background:var(--bad-bg);opacity:1;text-decoration:underline wavy}
+.chkline .c{opacity:1;box-shadow:inset 0 -2px var(--focus);color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:14px "Noto Sans SC",sans-serif;color:var(--mute)}
+.fb .warn{color:var(--bad);font-weight:600}
+.fb .okk{color:var(--ok);font-weight:600}
+.fb button{min-height:34px;padding:0 10px;font-size:13px;margin-left:auto}
+.hideEn .en,.hideEn .chkline span:not(.g):not(.r){filter:blur(6px);user-select:none}
+.hideEn .card.done .en{filter:none}
+.hideZh .zh{display:none}
+.sec{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:18px 0 0}.q{margin:0;padding:12px 16px;border-radius:10px;background:var(--hl);color:var(--hl-ink);font-size:15.5px;font-style:italic}
+footer{color:var(--mute);font:13px "Noto Sans SC",sans-serif;padding-bottom:40px}
+@media(max-width:600px){.en{font-size:17px}.card{padding:16px 14px}.bar .wrap{gap:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>作文订正 · 逐句打字练习</h1>
+  <p class="sub">大作文（科技与传统技能）16 句 + 小作文（伦敦家电拥有率）8 句，都是按老师批改订正后的正确句子。黄色高亮是重点词汇和改错点，每句下面的灰色提示说明改了什么；在每句下面的框里照着打，每个字母实时检查：<span style="color:var(--ok)">绿色正确</span>，<span style="color:var(--bad)">红色打错</span>。</p>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+  <span class="stat" id="st">0 / 24 句完成</span>
+  <div class="tg">
+    <button id="bEn" aria-pressed="false" title="模糊英文原句，只看中文默写">默写模式</button>
+    <button id="bZh" aria-pressed="false">隐藏中文</button>
+    <button id="bCase" aria-pressed="false" title="大小写不算错">忽略大小写</button>
+    <button id="bReset">全部清空</button>
+  </div>
+</div></div>
+<main class="wrap" id="list"></main>
+<footer class="wrap">打完一句（全部正确）会自动跳到下一句。打字内容保存在本浏览器里，刷新也不会丢。练习框里禁止粘贴，请老老实实自己打 :)</footer>
+
+<script>
+{
+const S=[
+{h:"大作文 · Task 2",q:"With the increasing reliance on technology, many people believe that traditional skills are being forgotten. To what extent do you agree or disagree?",
+ en:"I partially agree with the statement that, with the increasing reliance on technology, traditional skills are being forgotten.",
+ zh:"对于“随着人们越来越依赖科技，传统技能正在被遗忘”这一说法，我部分同意。",
+ v:[["partially agree with","部分同意",1],["the statement that","…这一说法"],["the increasing reliance on","对…日益增加的依赖",1],["traditional skills","传统技能"]],
+ n:"改动：statement 前加 the；去掉 many people believe that（“我同意‘很多人认为…’”逻辑不通）。"},
+{en:"Admittedly, in contemporary society, technological advances make a minimal lifestyle possible, especially in daily life and work.",
+ zh:"诚然，在当代社会，科技进步让极简的生活方式成为可能，尤其体现在日常生活和工作中。",
+ v:[["Admittedly","诚然，不可否认",1],["in contemporary society","在当代社会",1],["a minimal lifestyle","极简的生活方式",1],["technological advances","科技进步"],["make sth possible","使…成为可能"]],
+ n:"改动：technology advances makes → technological advances make（主谓一致）；make a minimal lifestyle 后补 possible；especially in both 去掉 both。"},
+{en:"Some traditional skills have been ignored, including traditional cooking, writing formal letters as well as exchanging messages.",
+ zh:"一些传统技能已被忽视，包括传统烹饪、写正式信件以及书信往来。",
+ v:[["have been ignored","已被忽视",1],["including","包括（= such as / involving）",1],["formal letters","正式信件"],["as well as","以及"],["exchanging messages","交流信息"]],
+ n:"改动：Some of traditional skills → Some traditional skills；be → been；message → messages。"},
+{en:"In the past, people usually exchanged information by writing and posting letters, whereas today they can share messages instantly on social media.",
+ zh:"过去人们通常靠写信、寄信交流信息，而如今可以在社交媒体上即时分享消息。",
+ v:[["whereas","然而，反之（对比）"],["exchange information","交流信息"],["post letters","寄信"],["instantly","即时地"],["social media","社交媒体"]]},
+{en:"We, therefore, live a simpler life due to such technology.",
+ zh:"因此，正是由于这类技术，我们的生活变得更简单了。",
+ v:[["therefore（插入句中）","因此",1],["live a simpler life","过更简单的生活",1],["due to","由于"]],
+ n:"这是老师加的句子；原本用破折号接在上一句后面，这里单独成句，方便打字。"},
+{en:"People also had to cook at home or eat at a restaurant, but now they can order food to be delivered to their destinations.",
+ zh:"过去人们只能在家做饭或去餐馆吃饭，而现在可以点外卖送到所在的地方。",
+ v:[["order food","点餐"],["be delivered to","被送到"],["destinations","目的地"]]},
+{en:"Nevertheless, these methods only show that technology makes our day-to-day life more convenient; people should not forget traditional skills.",
+ zh:"尽管如此，这些方式只说明科技让日常生活更加便利，人们不应该忘记传统技能。",
+ v:[["Nevertheless","尽管如此"],["day-to-day life","日常生活"],["convenient","方便的"],["should not forget","不应忘记"]],
+ n:"改动：should not to forget 去掉 to；it is convenient with technology 改为 technology makes … more convenient；两个完整句之间的逗号改成分号。"},
+{en:"There are several examples showing that traditional skills have not been forgotten.",
+ zh:"有几个例子表明传统技能并没有被遗忘。",
+ v:[["examples showing that","表明…的例子"],["traditional","传统的（注意拼写）",1],["have not been forgotten","没有被遗忘",1]],
+ n:"拼写：traditioanl → traditional；neen → been。"},
+{en:"First of all, handwriting is still needed in many situations.",
+ zh:"首先，在许多场合手写仍然是必需的。",
+ v:[["First of all","首先"],["handwriting","手写，书法"],["in many situations","在很多情况下"]]},
+{en:"Students still complete paper-based exams, and business managers ought to provide handwritten signatures on official documents.",
+ zh:"学生仍要参加纸质考试，企业管理者也需要在正式文件上手写签名。",
+ v:[["business","商业（注意拼写）",1],["paper-based exams","纸质考试"],["ought to","应该，必须"],["handwritten signatures","手写签名"],["official documents","正式文件"]],
+ n:"拼写：bussniss → business。"},
+{en:"In addition, many people continue to cook at home to save money.",
+ zh:"此外，许多人仍在家做饭以节省开支。",
+ v:[["In addition","此外",1],["continue to do","继续做"],["save money","省钱"]]},
+{en:"Some adults also prefer to cook at home to ensure that their children and older family members have a healthy, balanced diet, as restaurant meals are not always as nutritious.",
+ zh:"一些成年人也更愿意在家做饭，以确保孩子和年长的家人饮食健康均衡，因为餐馆的饭菜不一定那么有营养。",
+ v:[["prefer to do","更愿意做"],["ensure that","确保"],["a healthy, balanced diet","健康均衡的饮食"],["nutritious","有营养的"]]},
+{en:"Families also prepare traditional food together on important occasions, such as cooking a turkey at Thanksgiving or making dumplings during Chinese New Year.",
+ zh:"家人还会在重要节日一起准备传统食物，比如感恩节烤火鸡、春节包饺子。",
+ v:[["also = as well","也（as well 放句末）",1],["on important occasions","在重要场合"],["Thanksgiving","感恩节"],["Chinese New Year","春节"]]},
+{en:"Therefore, people continue to practise these traditional skills, especially on special occasions.",
+ zh:"因此，人们仍在使用这些传统技能，尤其是在特殊的日子里。",
+ v:[["Therefore","因此",1],["practise","练习，实践（英式动词拼写）",1],["on special occasions","在特殊场合"]]},
+{en:"In conclusion, not only technology but also traditional skills play a vital role in almost every aspect of modern life.",
+ zh:"总之，不仅科技，传统技能在现代生活的几乎每个方面也都起着至关重要的作用。",
+ v:[["In conclusion","总之"],["not only A but also B","不仅A而且B",1],["play a vital role in","在…中起关键作用",1],["almost every aspect of","几乎每个方面"]],
+ n:"改动：删除多余的 together。"},
+{en:"Although technology has made communication and meals far more convenient, handwriting and home cooking remain essential, so traditional skills are far from forgotten.",
+ zh:"虽然科技让沟通和吃饭方便了许多，但手写和在家做饭仍然必不可少，所以传统技能远没有被遗忘。",
+ v:[["far more convenient","方便得多"],["remain essential","仍然必不可少"],["far from","远非，根本不"]],
+ n:"这句是我按老师批注“改述每段主旨”补写的：结尾再概括一遍两个主体段的意思。"},
+{h:"小作文 · Task 1",q:"The table shows the ownership of various home appliances in London between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+ en:"This table illustrates statistical data about the ownership of various home appliances in London between 2000 and 2020.",
+ zh:"该表格展示了 2000 年至 2020 年间伦敦各类家用电器拥有率的统计数据。",
+ v:[["illustrate","展示，说明"],["statistical","统计的（注意拼写）",1],["ownership","拥有（率）"],["home appliances","家用电器"]],
+ n:"拼写：statistic → statistical（形容词修饰 data）。"},
+{en:"Overall, the percentage of ownership of the majority of home appliances in London shows rising trends, including air conditioners, clothes dryers, computers, refrigerators as well as washing machines.",
+ zh:"总体来看，伦敦大多数家用电器的拥有率都呈上升趋势，包括空调、干衣机、电脑、冰箱和洗衣机。",
+ v:[["the majority of","大多数",1],["percentage","百分比",1],["show rising trends","呈上升趋势"],["including","包括（= such as / involving）",1]],
+ n:"改动：the most number → the percentage … the majority of；电器名称用复数。"},
+{en:"Apart from that, the percentage of telephone ownership decreased significantly, while that of televisions remained at the same level during this period.",
+ zh:"除此之外，电话的拥有率大幅下降，而电视的拥有率在此期间保持在同一水平。",
+ v:[["Apart from that","除此之外"],["significantly","显著地",1],["that of","…的那个（指代前面的 percentage）"],["remain at the same level","保持在同一水平"]],
+ n:"改动：percentage of home appliances in telephone → percentage of telephone ownership；the same point → the same level。"},
+{en:"In terms of rising ownership, it is clear that there were no data for air conditioners and clothes dryers in 2000, followed by an increase to 18% and 55% respectively in 2020, from 8% and 48% a decade earlier.",
+ zh:"就拥有率上升的电器而言，显然 2000 年没有空调和干衣机的数据，此后分别从十年前的 8% 和 48% 增长到 2020 年的 18% 和 55%。",
+ v:[["In terms of","就…而言（后接分类）",1],["it is clear that","显然"],["no data for","没有…的数据"],["followed by an increase to","随后增长到"],["respectively","分别地"],["a decade earlier","十年前"]],
+ n:"改动：In terms of 后面接分类；were no data → there were no data for；a going up → an increase；补上 2010 年的数据（数据充足）。"},
+{en:"Turning to refrigerators, the highest percentage belonged to them throughout the period, rising slightly from 98% to 99% between 2000 and 2020.",
+ zh:"再看冰箱，其拥有率在整个期间始终最高，从 2000 年的 98% 小幅升至 2020 年的 99%。",
+ v:[["Turning to","再来看（注意拼写）",1],["the highest percentage belonged to","最高的比例属于…",1],["throughout the period","在整个期间"],["slightly","轻微地",1]],
+ n:"改动：Turing → Turning；there is remaining the highest percentage during whole time → the highest percentage belonged to them。"},
+{en:"Besides, the proportion of computer ownership rose significantly from 52% to 88%, whilst that of washing machines grew slightly from 90% to 95%.",
+ zh:"此外，电脑的拥有比例从 52% 大幅上升到 88%，而洗衣机则从 90% 小幅增长到 95%。",
+ v:[["proportion","比例（注意拼写）",1],["rose significantly","显著上升"],["whilst","而（= while，英式）"],["grew slightly","小幅增长"]],
+ n:"拼写：proport → proportion。"},
+{en:"An opposite pattern can be seen in telephones, whose figure dramatically decreased from 88% to 52%.",
+ zh:"电话则呈现相反的趋势，其数据从 88% 骤降到 52%。",
+ v:[["An opposite pattern can be seen in","…呈现相反的趋势"],["whose figure","它的数据",1],["dramatically","急剧地",1]],
+ n:"改动：删除冗余的 ownership of various home appliances in；which figure → whose figure。"},
+{en:"The proportion of television ownership was 94% in both 2000 and 2020, despite a slight rise to 97% in 2010.",
+ zh:"电视的拥有比例在 2000 年和 2020 年都是 94%，尽管 2010 年曾小幅升至 97%。",
+ v:[["in both A and B","在A和B中都"],["despite","尽管（后接名词）"],["a slight rise to","小幅上升到"]],
+ n:"改动：删除冗余的 of home appliances ownership；原句 remained static at 94% 不准确（2010 年是 97%），补上中间年份的数据。"}
+];
+const plain=s=>s.replace(/\[\[|\]\]/g,'');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ielts-typing-fix-v1';
+let st={t:{},en:false,zh:false,ci:false};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const list=document.getElementById('list');
+list.innerHTML=S.map((s,i)=>`${s.h?`<h2 class="sec">${esc(s.h)}</h2><p class="q">${esc(s.q)}</p>`:''}<section class="card" id="c${i}">
+ <div class="no"><span>第 ${i+1} 句</span><b id="ok${i}"></b></div>
+ <p class="en">${esc(s.en).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>
+ <p class="zh">${esc(s.zh)}</p>
+ <ul class="voc">${s.v.map(w=>`<li class="${w[2]?'key':''}"><b>${esc(w[0])}</b> ${esc(w[1])}</li>`).join('')}</ul>
+ ${s.n?`<p class="note">${esc(s.n)}</p>`:''}
+ <textarea id="t${i}" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="在这里照着上面的英文打字…" aria-label="第 ${i+1} 句打字区"></textarea>
+ <div class="chkline" id="k${i}" aria-hidden="true"></div>
+ <div class="fb" id="f${i}"></div>
+</section>`).join('');
+const same=(a,b)=>st.ci?a.toLowerCase()===b.toLowerCase():a===b;
+function check(i,jump){
+  const tgt=plain(S[i].en),ta=document.getElementById('t'+i),typed=ta.value.replace(/\n/g,' ');
+  let h='',good=0,bad=0;
+  for(let j=0;j<tgt.length;j++){
+    const c=esc(tgt[j]);
+    if(j<typed.length){if(same(typed[j],tgt[j])){good++;h+=`<span class="g">${c}</span>`}else{bad++;h+=`<span class="r">${tgt[j]===' '?'&#9251;':c}</span>`}}
+    else h+=`<span class="${j===typed.length?'c':''}">${c}</span>`;
+  }
+  const extra=Math.max(0,typed.length-tgt.length);
+  document.getElementById('k'+i).innerHTML=h;
+  const done=bad===0&&extra===0&&typed.length===tgt.length;
+  const card=document.getElementById('c'+i);
+  const was=card.classList.contains('done');
+  card.classList.toggle('done',done);
+  document.getElementById('ok'+i).textContent=done?'✓ 全部正确':'';
+  const acc=typed.length?Math.round(good/Math.max(typed.length,1)*100):0;
+  const firstBad=[...typed].findIndex((c,j)=>j<tgt.length&&!same(c,tgt[j]));
+  let msg=typed.length?`进度 ${Math.min(typed.length,tgt.length)}/${tgt.length} · 准确率 ${acc}%`:`共 ${tgt.length} 个字符`;
+  if(bad)msg+=` · <span class="warn">错 ${bad} 处（第一处：第 ${firstBad+1} 个字符，应为 “${tgt[firstBad]===' '?'空格':esc(tgt[firstBad])}”）</span>`;
+  if(extra)msg+=` · <span class="warn">多打了 ${extra} 个字符</span>`;
+  if(done)msg=`<span class="okk">完美！${tgt.length} 个字符全对</span>`;
+  document.getElementById('f'+i).innerHTML=msg+`<button data-r="${i}">重打这句</button>`;
+  if(jump&&done&&!was){const n=document.getElementById('t'+(i+1));if(n){n.focus({preventScroll:true});document.getElementById('c'+(i+1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}}
+  total();
+}
+function total(){
+  const n=document.querySelectorAll('.card.done').length;
+  document.getElementById('mt').style.width=(n/S.length*100)+'%';
+  document.getElementById('st').textContent=n===S.length?'🎉 24 / 24 全部完成！':`${n} / ${S.length} 句完成`;
+}
+S.forEach((s,i)=>{
+  const ta=document.getElementById('t'+i);
+  ta.value=st.t[i]||'';
+  ta.addEventListener('input',()=>{st.t[i]=ta.value;save();check(i,true)});
+  ta.addEventListener('paste',e=>e.preventDefault());
+  ta.addEventListener('drop',e=>e.preventDefault());
+  check(i,false);
+});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r,ta=document.getElementById('t'+i);ta.value='';st.t[i]='';save();check(i,false);ta.focus()});
+const tg=(id,k,cls)=>{const b=document.getElementById(id);const apply=()=>{b.setAttribute('aria-pressed',st[k]);if(cls)document.body.classList.toggle(cls,st[k])};apply();
+  b.addEventListener('click',()=>{st[k]=!st[k];save();apply();if(k==='ci')S.forEach((_,i)=>check(i,false))})};
+tg('bEn','en','hideEn');tg('bZh','zh','hideZh');tg('bCase','ci');
+const rb=document.getElementById('bReset');let arm=0;
+rb.addEventListener('click',()=>{if(!arm){arm=1;rb.textContent='再点一次确认清空';setTimeout(()=>{arm=0;rb.textContent='全部清空'},3000);return}
+  arm=0;rb.textContent='全部清空';st.t={};save();S.forEach((_,i)=>{document.getElementById('t'+i).value='';check(i,false)})});
+}
+</script>
+</body>
+</html>
