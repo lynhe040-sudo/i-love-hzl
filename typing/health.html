@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>健康生活范文打字练习</title>
+<meta name="claude:search" content="A corrected IELTS Task 2 model essay on why people ignore healthy-lifestyle advice and what can be done, split into fourteen sentences, each with a Chinese translation, highlighted vocabulary notes and a typing box. As you type, every letter is checked and coloured green or red, with accuracy and progress shown. Works like a typing tutor on lined exam paper, with a recall mode that hides the English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+SC:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study desk, focused, encouraging
+   IDEA: an exam answer sheet marked with a highlighter and a red/green pen
+   PICTURE: the sentence cards themselves, letters lighting up as you type
+   COLOUR and TYPE: white paper, ink black, highlighter yellow, pen green/red; Source Serif 4 + Noto Sans SC
+   LAYOUT: one centred column of ruled cards, sticky progress strip on top */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171a);--paper:light-dark(#ffffff,#1d2024);--ink:light-dark(#1b1b1b,#ecebe6);
+--mute:light-dark(#6b6b6b,#9a9a96);--rule:light-dark(#e6e2d6,#2c3036);--hl:light-dark(#ffe866,#6b5a0a);
+--hl-ink:light-dark(#1b1b1b,#fff6c8);--ok:light-dark(#1f8a4c,#5fd38f);--ok-bg:light-dark(#e3f6ea,#173426);
+--bad:light-dark(#d1302a,#ff7b72);--bad-bg:light-dark(#fde3e1,#3d1b1a);--focus:light-dark(#2457d6,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Serif 4","Noto Sans SC",Georgia,serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:36px 0 18px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);font-family:"Noto Sans SC",sans-serif;font-size:15px;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.meter{flex:1 1 220px;height:10px;background:var(--rule);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{font:600 14px "Noto Sans SC",sans-serif;white-space:nowrap}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+button,.chk{font:600 14px "Noto Sans SC",sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:22px 0 60px;display:grid;gap:22px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:20px 22px 18px;position:relative;
+background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 14px}
+.card.done{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-bg)}
+.no{font:600 13px "Noto Sans SC",sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.no b{color:var(--ok)}
+.en{font-size:19px;line-height:32px;margin:0}
+.en mark{background:var(--hl);color:var(--hl-ink);padding:0 2px;border-radius:3px;font-weight:600}
+.zh{font-family:"Noto Sans SC",sans-serif;font-size:15.5px;line-height:32px;margin:2px 0 8px;color:var(--ink);opacity:.85}
+.voc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 14px;padding:0;list-style:none}
+.voc li{font:14px/1.4 "Noto Sans SC",sans-serif;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 8px}
+.voc li b{font-family:"Source Serif 4",serif}
+.voc li.key b{background:var(--hl);color:var(--hl-ink);padding:0 3px;border-radius:2px}
+.note{font:14px/1.5 "Noto Sans SC",sans-serif;color:var(--mute);border-left:3px solid var(--hl);padding:2px 0 2px 10px;margin:-6px 0 14px}
+textarea{width:100%;font:16px/1.6 "JetBrains Mono",ui-monospace,monospace;padding:10px 12px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);resize:vertical;min-height:72px}
+textarea::placeholder{color:var(--mute);font-family:"Noto Sans SC",sans-serif}
+.chkline{font:15px/1.9 "JetBrains Mono",ui-monospace,monospace;margin:10px 0 6px;word-break:break-word;white-space:pre-wrap}
+.chkline span{color:var(--mute);opacity:.55}
+.chkline .g{color:var(--ok);opacity:1}
+.chkline .r{color:var(--bad);background:var(--bad-bg);opacity:1;text-decoration:underline wavy}
+.chkline .c{opacity:1;box-shadow:inset 0 -2px var(--focus);color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:14px "Noto Sans SC",sans-serif;color:var(--mute)}
+.fb .warn{color:var(--bad);font-weight:600}
+.fb .okk{color:var(--ok);font-weight:600}
+.fb button{min-height:34px;padding:0 10px;font-size:13px;margin-left:auto}
+.hideEn .en,.hideEn .chkline span:not(.g):not(.r){filter:blur(6px);user-select:none}
+.hideEn .card.done .en{filter:none}
+.hideZh .zh{display:none}
+.sec{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:18px 0 0}.q{margin:0;padding:12px 16px;border-radius:10px;background:var(--hl);color:var(--hl-ink);font-size:15.5px;font-style:italic}
+footer{color:var(--mute);font:13px "Noto Sans SC",sans-serif;padding-bottom:40px}
+@media(max-width:600px){.en{font-size:17px}.card{padding:16px 14px}.bar .wrap{gap:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>健康生活范文 · 逐句打字练习</h1>
+  <p class="sub">原因 + 解决办法类大作文，共 14 句，按批改订正成范文。黄色高亮是重点词汇和改错点，每句下面的灰色提示说明改了什么；在每句下面的框里照着打，每个字母实时检查：<span style="color:var(--ok)">绿色正确</span>，<span style="color:var(--bad)">红色打错</span>。</p>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+  <span class="stat" id="st">0 / 14 句完成</span>
+  <div class="tg">
+    <button id="bEn" aria-pressed="false" title="模糊英文原句，只看中文默写">默写模式</button>
+    <button id="bZh" aria-pressed="false">隐藏中文</button>
+    <button id="bCase" aria-pressed="false" title="大小写不算错">忽略大小写</button>
+    <button id="bReset">全部清空</button>
+  </div>
+</div></div>
+<main class="wrap" id="list"></main>
+<footer class="wrap">打完一句（全部正确）会自动跳到下一句。打字内容保存在本浏览器里，刷新也不会丢。练习框里禁止粘贴，请老老实实自己打 :)</footer>
+
+<script>
+{
+const S=[
+{h:"开头段 · 现象 + 观点",q:"Scientists advise people to lead a healthy lifestyle, but most people continue with unhealthy activities. Why do you think this is and what can be done about it?",
+ en:"There is a widespread phenomenon that although scientists have long advised people to live a healthy life, most people continue with harmful habits.",
+ zh:"有一个普遍现象：尽管科学家长期以来一直建议人们健康生活，但大多数人仍保持着有害的习惯。",
+ v:[["There is a widespread phenomenon that","有一个普遍现象…（开头模板）",1],["have long advised sb to do","长期以来一直建议某人做",1],["live a healthy life","过健康的生活"],["continue with","继续保持"],["harmful habits","有害的习惯"]],
+ n:"改动：although 和 but 不能同时用，删掉 but。"},
+{en:"As far as I am concerned, this essay will examine some reasons and ways to sort it out.",
+ zh:"在我看来，本文将探讨其中的一些原因和解决办法。",
+ v:[["As far as I am concerned","就我而言，在我看来（模板）",1],["this essay will examine","本文将探讨",1],["sort it out","解决这个问题"]],
+ n:"改动：writhing → essay；sort out 是及物短语，后面要加宾语 it。"},
+{h:"第一主体段 · 原因",
+ en:"Most people have less free time and little energy to spend on maintaining the healthy lifestyle that experts recommend, including engaging in regular physical activity, getting adequate rest at night and having a balanced diet.",
+ zh:"大多数人空闲时间更少，也没有多少精力去维持专家推荐的健康生活方式，包括经常锻炼、晚上充分休息以及饮食均衡。",
+ v:[["less free time","更少的空闲时间",1],["little energy","很少的精力（不可数）",1],["spend on doing","把（时间/精力）花在…上"],["engage in regular physical activity","经常进行体育锻炼"],["get adequate rest","得到充分休息"],["a balanced diet","均衡饮食"]],
+ n:"改动：few experience → little energy（energy 不可数，用 little）；spend in keeping a healthy living → spend on maintaining the healthy lifestyle；as experts recommend 改为定语从句 that experts recommend。"},
+{en:"These habits can be difficult for busy people to maintain in their daily lives.",
+ zh:"对忙碌的人来说，这些习惯在日常生活中很难坚持。",
+ v:[["be difficult for sb to do","对某人来说很难做",1],["busy people","忙碌的人"],["maintain","保持，维持"],["in their daily lives","在日常生活中"]],
+ n:"改动：can 后面补上 be。"},
+{en:"Adults often work themselves to the bone from 8 a.m. to 5 p.m. five days a week.",
+ zh:"成年人常常一周五天、从早八点到晚五点拼命工作。",
+ v:[["work oneself to the bone","拼命工作，累到极点",1],["from 8 a.m. to 5 p.m.","从早八点到下午五点"],["five days a week","一周五天"]],
+ n:"改动：always 太绝对，换成 often。"},
+{en:"After returning home, they also have to take care of their children and elderly parents.",
+ zh:"回到家后，他们还得照顾孩子和年迈的父母。",
+ v:[["After returning home","回到家后",1],["have to","不得不",1],["take care of","照顾"],["elderly parents","年迈的父母"]],
+ n:"改动：After back home → After returning home（after 是介词，后接动名词）。"},
+{en:"Even at weekends, children require their parents' attention, not to mention when elderly relatives fall ill and need care in hospital.",
+ zh:"即使在周末，孩子也需要父母的照看，更不用说年长的亲人生病住院需要照顾的时候了。",
+ v:[["Even at weekends","即使在周末",1],["require attention","需要关注/照看"],["not to mention","更不用说",1],["fall ill","生病"],["in hospital","住院（英式不加 the）"]],
+ n:"改动：even if at weekend → Even at weekends；not mention to if the older get ill in the hospital → not to mention when elderly relatives fall ill and need care in hospital。"},
+{en:"Unexpected things often happen, so they have little time left to look after their own health.",
+ zh:"意外情况经常发生，所以他们几乎没有时间照顾自己的健康。",
+ v:[["Unexpected things","意外的事情"],["so","所以（表结果）",1],["have little time left","几乎没剩下时间",1],["look after","照顾"]],
+ n:"改动：so that 表示目的，这里是结果，用 so；they leave no time → they have little time left。"},
+{h:"第二主体段 · 解决办法",
+ en:"There are some practical tips to address the issue that most people continue with sedentary lifestyles.",
+ zh:"有一些实用的方法可以解决大多数人一直久坐不动的生活方式这一问题。",
+ v:[["practical tips","实用的建议"],["address the issue","解决问题",1],["sedentary lifestyles","久坐不动的生活方式",1]],
+ n:"改动：life tips → practical tips。"},
+{en:"First of all, preparing some vegetables and meat in advance and planning a weekly menu on Monday can save time on cooking, so people can develop healthy eating habits.",
+ zh:"首先，提前准备一些蔬菜和肉，并在周一定好一周的菜单，可以节省做饭的时间，这样人们就能养成健康的饮食习惯。",
+ v:[["First of all","首先",1],["in advance","提前（= ahead）"],["plan a weekly menu","定一周的菜单"],["save time on doing","节省做…的时间"],["develop healthy eating habits","养成健康的饮食习惯"]],
+ n:"改动：ahead and listing a week menu in the Monday → in advance and planning a weekly menu on Monday；save time in make food → save time on cooking；therefore 不能直接连接两个句子，改成 so。"},
+{en:"Apart from that, regular health check-ups for the whole family can help identify health problems early, since prevention is better than cure.",
+ zh:"除此之外，全家定期体检有助于及早发现健康问题，因为预防胜于治疗。",
+ v:[["Apart from that","除此之外",1],["regular health check-ups","定期体检"],["identify problems early","及早发现问题"],["prevention is better than cure","预防胜于治疗",1]]},
+{en:"This can reduce the risk of unexpected issues caused by poor health.",
+ zh:"这可以降低因健康状况不佳而引发意外问题的风险。",
+ v:[["reduce the risk of","降低…的风险",1],["caused by","由…引起"],["poor health","健康状况差"]],
+ n:"改动：reduce risk → reduce the risk。"},
+{en:"People should also carry out these steps recommended by experts.",
+ zh:"人们也应该落实专家推荐的这些做法。",
+ v:[["carry out","执行，落实",1],["recommended by experts","专家推荐的"]],
+ n:"改动：advice 删掉（advice 不可数，不能修饰 steps）；整句语序改为“主语 + should carry out + 宾语”。"},
+{h:"结尾段",
+ en:"In conclusion, although maintaining a wholesome lifestyle takes some time and effort, as long as people keep a regular daily routine, they will stay healthy and improve their quality of life.",
+ zh:"总之，虽然保持健康的生活方式需要花一些时间和精力，但只要人们保持规律的日常作息，就能保持健康并提高生活质量。",
+ v:[["In conclusion","总之"],["wholesome","有益健康的",1],["take time and effort","花费时间和精力"],["as long as","只要",1],["a regular daily routine","规律的日常作息"],["quality of life","生活质量"]],
+ n:"改动：although maintain → although maintaining（动名词做主语）；efforts → effort；前面的 routine 换成 lifestyle，避免一句里重复两次。"}
+];
+const plain=s=>s.replace(/\[\[|\]\]/g,'');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ielts-typing-health-v1';
+let st={t:{},en:false,zh:false,ci:false};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const list=document.getElementById('list');
+list.innerHTML=S.map((s,i)=>`${s.h?`<h2 class="sec">${esc(s.h)}</h2>${s.q?`<p class="q">${esc(s.q)}</p>`:''}`:''}<section class="card" id="c${i}">
+ <div class="no"><span>第 ${i+1} 句</span><b id="ok${i}"></b></div>
+ <p class="en">${esc(s.en).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>
+ <p class="zh">${esc(s.zh)}</p>
+ <ul class="voc">${s.v.map(w=>`<li class="${w[2]?'key':''}"><b>${esc(w[0])}</b> ${esc(w[1])}</li>`).join('')}</ul>
+ ${s.n?`<p class="note">${esc(s.n)}</p>`:''}
+ <textarea id="t${i}" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="在这里照着上面的英文打字…" aria-label="第 ${i+1} 句打字区"></textarea>
+ <div class="chkline" id="k${i}" aria-hidden="true"></div>
+ <div class="fb" id="f${i}"></div>
+</section>`).join('');
+const same=(a,b)=>st.ci?a.toLowerCase()===b.toLowerCase():a===b;
+function check(i,jump){
+  const tgt=plain(S[i].en),ta=document.getElementById('t'+i),typed=ta.value.replace(/\n/g,' ');
+  let h='',good=0,bad=0;
+  for(let j=0;j<tgt.length;j++){
+    const c=esc(tgt[j]);
+    if(j<typed.length){if(same(typed[j],tgt[j])){good++;h+=`<span class="g">${c}</span>`}else{bad++;h+=`<span class="r">${tgt[j]===' '?'&#9251;':c}</span>`}}
+    else h+=`<span class="${j===typed.length?'c':''}">${c}</span>`;
+  }
+  const extra=Math.max(0,typed.length-tgt.length);
+  document.getElementById('k'+i).innerHTML=h;
+  const done=bad===0&&extra===0&&typed.length===tgt.length;
+  const card=document.getElementById('c'+i);
+  const was=card.classList.contains('done');
+  card.classList.toggle('done',done);
+  document.getElementById('ok'+i).textContent=done?'✓ 全部正确':'';
+  const acc=typed.length?Math.round(good/Math.max(typed.length,1)*100):0;
+  const firstBad=[...typed].findIndex((c,j)=>j<tgt.length&&!same(c,tgt[j]));
+  let msg=typed.length?`进度 ${Math.min(typed.length,tgt.length)}/${tgt.length} · 准确率 ${acc}%`:`共 ${tgt.length} 个字符`;
+  if(bad)msg+=` · <span class="warn">错 ${bad} 处（第一处：第 ${firstBad+1} 个字符，应为 “${tgt[firstBad]===' '?'空格':esc(tgt[firstBad])}”）</span>`;
+  if(extra)msg+=` · <span class="warn">多打了 ${extra} 个字符</span>`;
+  if(done)msg=`<span class="okk">完美！${tgt.length} 个字符全对</span>`;
+  document.getElementById('f'+i).innerHTML=msg+`<button data-r="${i}">重打这句</button>`;
+  if(jump&&done&&!was){const n=document.getElementById('t'+(i+1));if(n){n.focus({preventScroll:true});document.getElementById('c'+(i+1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}}
+  total();
+}
+function total(){
+  const n=document.querySelectorAll('.card.done').length;
+  document.getElementById('mt').style.width=(n/S.length*100)+'%';
+  document.getElementById('st').textContent=n===S.length?'🎉 14 / 14 全部完成！':`${n} / ${S.length} 句完成`;
+}
+S.forEach((s,i)=>{
+  const ta=document.getElementById('t'+i);
+  ta.value=st.t[i]||'';
+  ta.addEventListener('input',()=>{st.t[i]=ta.value;save();check(i,true)});
+  ta.addEventListener('paste',e=>e.preventDefault());
+  ta.addEventListener('drop',e=>e.preventDefault());
+  check(i,false);
+});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r,ta=document.getElementById('t'+i);ta.value='';st.t[i]='';save();check(i,false);ta.focus()});
+const tg=(id,k,cls)=>{const b=document.getElementById(id);const apply=()=>{b.setAttribute('aria-pressed',st[k]);if(cls)document.body.classList.toggle(cls,st[k])};apply();
+  b.addEventListener('click',()=>{st[k]=!st[k];save();apply();if(k==='ci')S.forEach((_,i)=>check(i,false))})};
+tg('bEn','en','hideEn');tg('bZh','zh','hideZh');tg('bCase','ci');
+const rb=document.getElementById('bReset');let arm=0;
+rb.addEventListener('click',()=>{if(!arm){arm=1;rb.textContent='再点一次确认清空';setTimeout(()=>{arm=0;rb.textContent='全部清空'},3000);return}
+  arm=0;rb.textContent='全部清空';st.t={};save();S.forEach((_,i)=>{document.getElementById('t'+i).value='';check(i,false)})});
+}
+</script>
+</body>
+</html>

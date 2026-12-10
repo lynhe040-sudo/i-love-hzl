@@ -189,7 +189,7 @@ let st={t:{},en:false,zh:false,ci:false};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const list=document.getElementById('list');
-list.innerHTML=S.map((s,i)=>`${s.h?`<h2 class="sec">${esc(s.h)}</h2><p class="q">${esc(s.q)}</p>`:''}<section class="card" id="c${i}">
+list.innerHTML=S.map((s,i)=>`${s.h?`<h2 class="sec">${esc(s.h)}</h2>${s.q?`<p class="q">${esc(s.q)}</p>`:''}`:''}<section class="card" id="c${i}">
  <div class="no"><span>第 ${i+1} 句</span><b id="ok${i}"></b></div>
  <p class="en">${esc(s.en).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>
  <p class="zh">${esc(s.zh)}</p>
