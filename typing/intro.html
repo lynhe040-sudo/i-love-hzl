@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大作文开头段打字练习</title>
+<meta name="claude:search" content="IELTS Task 2 opening paragraphs for nine questions, grouped by question type (agree or disagree, discuss both views, causes and solutions, advantages and disadvantages), each with the question shown above, each with a Chinese translation, highlighted vocabulary notes and a typing box. As you type, every letter is checked and coloured green or red, with accuracy and progress shown. Works like a typing tutor on lined exam paper, with a recall mode that hides the English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+SC:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study desk, focused, encouraging
+   IDEA: an exam answer sheet marked with a highlighter and a red/green pen
+   PICTURE: the sentence cards themselves, letters lighting up as you type
+   COLOUR and TYPE: white paper, ink black, highlighter yellow, pen green/red; Source Serif 4 + Noto Sans SC
+   LAYOUT: one centred column of ruled cards, sticky progress strip on top */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171a);--paper:light-dark(#ffffff,#1d2024);--ink:light-dark(#1b1b1b,#ecebe6);
+--mute:light-dark(#6b6b6b,#9a9a96);--rule:light-dark(#e6e2d6,#2c3036);--hl:light-dark(#ffe866,#6b5a0a);
+--hl-ink:light-dark(#1b1b1b,#fff6c8);--ok:light-dark(#1f8a4c,#5fd38f);--ok-bg:light-dark(#e3f6ea,#173426);
+--bad:light-dark(#d1302a,#ff7b72);--bad-bg:light-dark(#fde3e1,#3d1b1a);--focus:light-dark(#2457d6,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Serif 4","Noto Sans SC",Georgia,serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:36px 0 18px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);font-family:"Noto Sans SC",sans-serif;font-size:15px;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.meter{flex:1 1 220px;height:10px;background:var(--rule);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{font:600 14px "Noto Sans SC",sans-serif;white-space:nowrap}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+button,.chk{font:600 14px "Noto Sans SC",sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:22px 0 60px;display:grid;gap:22px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:20px 22px 18px;position:relative;
+background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 14px}
+.card.done{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-bg)}
+.no{font:600 13px "Noto Sans SC",sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.no b{color:var(--ok)}
+.en{font-size:19px;line-height:32px;margin:0}
+.en mark{background:var(--hl);color:var(--hl-ink);padding:0 2px;border-radius:3px;font-weight:600}
+.zh{font-family:"Noto Sans SC",sans-serif;font-size:15.5px;line-height:32px;margin:2px 0 8px;color:var(--ink);opacity:.85}
+.voc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 14px;padding:0;list-style:none}
+.voc li{font:14px/1.4 "Noto Sans SC",sans-serif;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 8px}
+.voc li b{font-family:"Source Serif 4",serif}
+.voc li.key b{background:var(--hl);color:var(--hl-ink);padding:0 3px;border-radius:2px}
+.note{font:14px/1.5 "Noto Sans SC",sans-serif;color:var(--mute);border-left:3px solid var(--hl);padding:2px 0 2px 10px;margin:-6px 0 14px}
+textarea{width:100%;font:16px/1.6 "JetBrains Mono",ui-monospace,monospace;padding:10px 12px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);resize:vertical;min-height:72px}
+textarea::placeholder{color:var(--mute);font-family:"Noto Sans SC",sans-serif}
+.chkline{font:15px/1.9 "JetBrains Mono",ui-monospace,monospace;margin:10px 0 6px;word-break:break-word;white-space:pre-wrap}
+.chkline span{color:var(--mute);opacity:.55}
+.chkline .g{color:var(--ok);opacity:1}
+.chkline .r{color:var(--bad);background:var(--bad-bg);opacity:1;text-decoration:underline wavy}
+.chkline .c{opacity:1;box-shadow:inset 0 -2px var(--focus);color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:14px "Noto Sans SC",sans-serif;color:var(--mute)}
+.fb .warn{color:var(--bad);font-weight:600}
+.fb .okk{color:var(--ok);font-weight:600}
+.fb button{min-height:34px;padding:0 10px;font-size:13px;margin-left:auto}
+.hideEn .en,.hideEn .chkline span:not(.g):not(.r){filter:blur(6px);user-select:none}
+.hideEn .card.done .en{filter:none}
+.hideZh .zh{display:none}
+.sec{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:18px 0 0}.q{margin:0;padding:12px 16px;border-radius:10px;background:var(--hl);color:var(--hl-ink);font-size:15.5px;font-style:italic}
+footer{color:var(--mute);font:13px "Noto Sans SC",sans-serif;padding-bottom:40px}
+@media(max-width:600px){.en{font-size:17px}.card{padding:16px 14px}.bar .wrap{gap:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>大作文开头段 · 逐句打字练习</h1>
+  <p class="sub">9 道题的开头段，按题型分组，每道题上面是题目原文，共 21 句。黄色高亮是模板句和替换词，灰色提示说明改了什么；在每句下面的框里照着打，每个字母实时检查：<span style="color:var(--ok)">绿色正确</span>，<span style="color:var(--bad)">红色打错</span>。</p>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+  <span class="stat" id="st">0 / 21 句完成</span>
+  <div class="tg">
+    <button id="bEn" aria-pressed="false" title="模糊英文原句，只看中文默写">默写模式</button>
+    <button id="bZh" aria-pressed="false">隐藏中文</button>
+    <button id="bCase" aria-pressed="false" title="大小写不算错">忽略大小写</button>
+    <button id="bReset">全部清空</button>
+  </div>
+</div></div>
+<main class="wrap" id="list"></main>
+<footer class="wrap">打完一句（全部正确）会自动跳到下一句。打字内容保存在本浏览器里，刷新也不会丢。练习框里禁止粘贴，请老老实实自己打 :)</footer>
+
+<script>
+{
+const S=[
+{h:"Agree / Disagree ① 传统技能（部分同意）",q:"With the increasing reliance on technology, many people believe that traditional skills are being forgotten. To what extent do you agree or disagree?",
+ en:"I partially agree with the statement that, with the increasing reliance on technology, traditional skills are being forgotten.",
+ zh:"对于“随着人们越来越依赖科技，传统技能正在被遗忘”这一说法，我部分同意。",
+ v:[["I partially agree with the statement that","我部分同意…的说法（模板）",1],["the increasing reliance on","对…日益增加的依赖",1]],
+ n:"模板：I partially / completely agree / disagree with the statement that + 改写题目。"},
+{en:"Although technology has simplified many daily tasks, skills such as handwriting and home cooking are still widely practised.",
+ zh:"虽然科技简化了许多日常事务，但手写、在家做饭这样的技能仍被广泛使用。",
+ v:[["simplify daily tasks","简化日常事务"],["such as","比如"],["widely practised","被广泛使用（英式拼写）",1]],
+ n:"这句是我补写的，用来交代你的立场理由，让开头段更完整。注意 Although 后面不能再加 but。"},
+
+{h:"Agree / Disagree ② 科技让生活变复杂（完全不同意）",q:"Some people think technology makes life complex, so we should make our life simpler without using technology. To what extent do you agree or disagree?",
+ en:"In contemporary society, the development of technology has impacted almost every aspect of our lives.",
+ zh:"在当代社会，科技的发展影响了我们生活的几乎每一个方面。",
+ v:[["In contemporary society","在当代社会",1],["almost every aspect of our lives","生活的几乎每个方面",1]],
+ n:"改动：主语是 development（单数），have impacted → has impacted；life → lives。"},
+{en:"Although digital tools have made our lives more convenient, they have also made daily life more intricate.",
+ zh:"虽然数字工具让我们的生活更方便，但也让日常生活变得更复杂。",
+ v:[["digital tools","数字工具（= technology）",1],["convenient","方便的（不是 confident）",1],["intricate","复杂的（= complex）",1]],
+ n:"改动：has made → have made；confident → convenient；it has also intricate daily life → they have also made daily life more intricate。"},
+{en:"Nevertheless, I completely disagree with the idea that avoiding technical innovation would lead to an uncomplicated way of living.",
+ zh:"尽管如此，我完全不同意“避开科技创新就能过上简单生活”的观点。",
+ v:[["Nevertheless","尽管如此",1],["I completely disagree with the idea that","我完全不同意…的观点",1],["technical innovation","科技创新"],["an uncomplicated way of living","简单的生活方式"]],
+ n:"改动：前一句已经用了 Although，这里不能再用 However 接着转折，改成另起一句 Nevertheless；make → lead to。"},
+
+{h:"Agree / Disagree ③ 公司搬到农村（同意）",q:"In order to solve housing price and traffic problems, large companies, factories, and employees should be relocated to rural areas. Do you agree or disagree?",
+ en:"In contemporary society, housing prices and traffic problems have attracted public attention.",
+ zh:"在当代社会，房价和交通问题引起了公众的关注。",
+ v:[["housing prices","房价",1],["have attracted public attention","引起了公众关注",1]],
+ n:"改动：have being attracted → have attracted；housing price → housing prices。"},
+{en:"Some people believe that relocating large companies, factories and their employees to rural areas would reduce housing prices and ease traffic congestion.",
+ zh:"一些人认为，把大公司、工厂及其员工搬到农村可以降低房价、缓解交通拥堵。",
+ v:[["relocate sth to","把…搬迁到",1],["rural areas","农村地区"],["ease traffic congestion","缓解交通拥堵",1]],
+ n:"改动：support that … are relocated → believe that relocating …（动名词做主语更通顺）。"},
+{en:"Personally, I am inclined to agree with this statement.",
+ zh:"就我个人而言，我倾向于同意这一说法。",
+ v:[["Personally","就我个人而言"],["I am inclined to agree with","我倾向于同意",1]],
+ n:"改动：I am prefer to agree this statement → I am inclined to agree with this statement（am 和 prefer 不能连用；agree 后面要加 with）。"},
+
+{h:"Agree / Disagree ④ 2050 年传统课堂被取代（部分同意）",q:"Many believe that the traditional educational system of teachers and students in a classroom will be replaced by 2050. To what extent do you agree or disagree with this view?",
+ en:"In contemporary society, online education has become increasingly popular.",
+ zh:"在当代社会，线上教育越来越普及。",
+ v:[["online education","线上教育（= e-learning）",1],["increasingly popular","越来越受欢迎"]],
+ n:"这篇你只写了提纲，开头段是我按你“部分同意”的思路和老师给的替换词写的。"},
+{en:"I partially agree with the statement that traditional classroom teaching will be superseded by 2050.",
+ zh:"我部分同意“传统课堂教学到 2050 年会被取代”这一说法。",
+ v:[["traditional classroom teaching","传统课堂教学（替换 traditional educational system）",1],["be superseded","被取代（替换 be replaced）",1]]},
+{en:"Although virtual learning platforms allow students to study anytime and anywhere, face-to-face lessons remain conducive to learning.",
+ zh:"虽然线上学习平台让学生随时随地都能学习，但面对面授课仍然更有助于学习。",
+ v:[["virtual learning platforms","线上学习平台",1],["anytime and anywhere","随时随地"],["face-to-face lessons","面对面授课",1],["conducive to learning","有助于学习",1]]},
+
+{h:"Both views ① 环境问题：个人还是政府",q:"Some people think that environmental problems are too big for individuals to solve. Others, however, believe that these problems cannot be solved if individuals do not take actions. Discuss both views and give your own opinion.",
+ en:"In contemporary society, although some people think that environmental concerns are too big for individuals to solve, others believe that these problems cannot be solved unless individuals take action.",
+ zh:"在当代社会，虽然有人认为环境问题太大，个人无法解决，但也有人认为，如果个人不采取行动，这些问题就无法解决。",
+ v:[["although some people think…, others believe…","虽然有人认为…，但也有人认为…（模板）",1],["environmental concerns","环境问题（替换 problems）",1],["unless","除非（= if … not）"],["take action","采取行动"]],
+ n:"改动：others 后面删掉 however（although 和 however 不能同时用）；do not implement actions → unless individuals take action。"},
+{en:"As far as I am concerned, tackling ecological damage requires both private citizens and governments to take measures together.",
+ zh:"在我看来，应对生态破坏需要公民个人和政府共同采取措施。",
+ v:[["As far as I am concerned","在我看来（模板）",1],["tackle ecological damage","应对生态破坏",1],["private citizens","公民个人"],["take measures","采取措施",1]],
+ n:"改动：As far as I concerned 漏了 am；ecological damage need → tackling ecological damage requires（主谓一致）。"},
+
+{h:"Both views ② 犯罪的原因：环境还是天性",q:"Some people think that most crime is the result of circumstances, e.g. poverty and other social problems. Others believe that most crime is caused by people who are bad by nature. Discuss both these views and give your own opinion.",
+ en:"People have different opinions about what causes crime.",
+ zh:"对于犯罪的原因，人们看法不一。",
+ v:[["have different opinions about","对…看法不一",1],["what causes crime","什么导致犯罪"]],
+ n:"老师批改：which reason is lead to the offence → what causes crime。"},
+{en:"While some people argue that most crime is caused by people who are born evil, I believe that most crime is the result of circumstances, such as poverty and other social problems.",
+ zh:"虽然有人认为大多数犯罪是天生邪恶的人造成的，但我认为大多数犯罪是环境造成的，比如贫穷和其他社会问题。",
+ v:[["While some people argue that…, I believe that…","虽然有人认为…，但我认为…（模板）",1],["born evil","天生邪恶（= innately evil）",1],["the result of circumstances","环境造成的结果",1]]},
+
+{h:"原因 + 解决办法：人们不听健康建议",q:"Scientists advise people to lead a healthy lifestyle, but most people continue with unhealthy activities. Why do you think this is and what can be done about it?",
+ en:"There is a widespread phenomenon that although scientists have long advised people to live a healthy life, most people continue with harmful habits.",
+ zh:"有一个普遍现象：尽管科学家长期以来一直建议人们健康生活，但大多数人仍保持着有害的习惯。",
+ v:[["There is a widespread phenomenon that","有一个普遍现象…（模板）",1],["have long advised","长期以来一直建议",1],["harmful habits","有害的习惯（替换 unhealthy activities）"]],
+ n:"改动：although 和 but 不能同时用，删掉 but。"},
+{en:"In this essay, I will examine the reasons for this and some ways to sort it out.",
+ zh:"本文将探讨其中的原因和一些解决办法。",
+ v:[["In this essay, I will examine","本文将探讨",1],["the reasons for this","这种情况的原因"],["sort it out","解决这个问题",1]],
+ n:"老师模板原本是 As far as I am concerned, this essay will examine …，但“在我看来”和“本文将探讨”放在一起不太搭，考试时用这个版本更稳。"},
+
+{h:"优点和缺点：高中毕业后休学一年",q:"In some countries many young people choose to work or travel for a year between finishing high school and starting university studies. Discuss the advantages and disadvantages.",
+ en:"In certain countries, many youngsters opt to work or travel for a year between finishing high school and starting college studies.",
+ zh:"在一些国家，许多年轻人选择在高中毕业和上大学之间花一年时间去工作或旅行。",
+ v:[["In certain countries","在某些国家（替换 In some countries）",1],["youngsters","年轻人（替换 young people）",1],["opt to do","选择做（替换 choose to）",1],["college studies","大学学习"]],
+ n:"开头段第一句就是用老师给的替换词改写题目。"},
+{en:"In my view, this choice has both merits and demerits.",
+ zh:"在我看来，这种选择有利也有弊。",
+ v:[["In my view","在我看来"],["merits and demerits","优点和缺点",1]],
+ n:"改动：There are some merits and demerits in my view → In my view, this choice has both merits and demerits。"},
+
+{h:"利是否大于弊：国家之间的差异变小",q:"Differences between countries are becoming less evident recently. People can see the same films, brands, fashion, advertisement and TV channels. To what extent do advantages outweigh disadvantages?",
+ en:"There is a widespread phenomenon that disparities between countries are growing less apparent, as people around the world watch identical movies and follow similar styles.",
+ zh:"有一个普遍现象：国家之间的差异越来越不明显，因为世界各地的人看同样的电影、追随相似的潮流。",
+ v:[["disparities between countries","国家之间的差异",1],["grow less apparent","变得不那么明显",1],["identical movies","相同的电影"],["follow similar styles","追随相似的风格"]],
+ n:"这篇你只写了提纲，开头段是我用老师给的替换词写的。"},
+{en:"As far as I am concerned, the advantages of this trend outweigh the disadvantages.",
+ zh:"在我看来，这一趋势的好处大于坏处。",
+ v:[["As far as I am concerned","在我看来"],["outweigh","超过，大于",1]],
+ n:"这类题开头段必须写清楚哪边更多。正文写 Admittedly 让步段（缺乏民族特色），再写利大于弊的理由。"}
+];
+const plain=s=>s.replace(/\[\[|\]\]/g,'');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ielts-typing-intro-v1';
+let st={t:{},en:false,zh:false,ci:false};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const list=document.getElementById('list');
+list.innerHTML=S.map((s,i)=>`${s.h?`<h2 class="sec">${esc(s.h)}</h2>${s.q?`<p class="q">${esc(s.q)}</p>`:''}`:''}<section class="card" id="c${i}">
+ <div class="no"><span>第 ${i+1} 句</span><b id="ok${i}"></b></div>
+ <p class="en">${esc(s.en).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>
+ <p class="zh">${esc(s.zh)}</p>
+ <ul class="voc">${s.v.map(w=>`<li class="${w[2]?'key':''}"><b>${esc(w[0])}</b> ${esc(w[1])}</li>`).join('')}</ul>
+ ${s.n?`<p class="note">${esc(s.n)}</p>`:''}
+ <textarea id="t${i}" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="在这里照着上面的英文打字…" aria-label="第 ${i+1} 句打字区"></textarea>
+ <div class="chkline" id="k${i}" aria-hidden="true"></div>
+ <div class="fb" id="f${i}"></div>
+</section>`).join('');
+const same=(a,b)=>st.ci?a.toLowerCase()===b.toLowerCase():a===b;
+function check(i,jump){
+  const tgt=plain(S[i].en),ta=document.getElementById('t'+i),typed=ta.value.replace(/\n/g,' ');
+  let h='',good=0,bad=0;
+  for(let j=0;j<tgt.length;j++){
+    const c=esc(tgt[j]);
+    if(j<typed.length){if(same(typed[j],tgt[j])){good++;h+=`<span class="g">${c}</span>`}else{bad++;h+=`<span class="r">${tgt[j]===' '?'&#9251;':c}</span>`}}
+    else h+=`<span class="${j===typed.length?'c':''}">${c}</span>`;
+  }
+  const extra=Math.max(0,typed.length-tgt.length);
+  document.getElementById('k'+i).innerHTML=h;
+  const done=bad===0&&extra===0&&typed.length===tgt.length;
+  const card=document.getElementById('c'+i);
+  const was=card.classList.contains('done');
+  card.classList.toggle('done',done);
+  document.getElementById('ok'+i).textContent=done?'✓ 全部正确':'';
+  const acc=typed.length?Math.round(good/Math.max(typed.length,1)*100):0;
+  const firstBad=[...typed].findIndex((c,j)=>j<tgt.length&&!same(c,tgt[j]));
+  let msg=typed.length?`进度 ${Math.min(typed.length,tgt.length)}/${tgt.length} · 准确率 ${acc}%`:`共 ${tgt.length} 个字符`;
+  if(bad)msg+=` · <span class="warn">错 ${bad} 处（第一处：第 ${firstBad+1} 个字符，应为 “${tgt[firstBad]===' '?'空格':esc(tgt[firstBad])}”）</span>`;
+  if(extra)msg+=` · <span class="warn">多打了 ${extra} 个字符</span>`;
+  if(done)msg=`<span class="okk">完美！${tgt.length} 个字符全对</span>`;
+  document.getElementById('f'+i).innerHTML=msg+`<button data-r="${i}">重打这句</button>`;
+  if(jump&&done&&!was){const n=document.getElementById('t'+(i+1));if(n){n.focus({preventScroll:true});document.getElementById('c'+(i+1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}}
+  total();
+}
+function total(){
+  const n=document.querySelectorAll('.card.done').length;
+  document.getElementById('mt').style.width=(n/S.length*100)+'%';
+  document.getElementById('st').textContent=n===S.length?'🎉 21 / 21 全部完成！':`${n} / ${S.length} 句完成`;
+}
+S.forEach((s,i)=>{
+  const ta=document.getElementById('t'+i);
+  ta.value=st.t[i]||'';
+  ta.addEventListener('input',()=>{st.t[i]=ta.value;save();check(i,true)});
+  ta.addEventListener('paste',e=>e.preventDefault());
+  ta.addEventListener('drop',e=>e.preventDefault());
+  check(i,false);
+});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r,ta=document.getElementById('t'+i);ta.value='';st.t[i]='';save();check(i,false);ta.focus()});
+const tg=(id,k,cls)=>{const b=document.getElementById(id);const apply=()=>{b.setAttribute('aria-pressed',st[k]);if(cls)document.body.classList.toggle(cls,st[k])};apply();
+  b.addEventListener('click',()=>{st[k]=!st[k];save();apply();if(k==='ci')S.forEach((_,i)=>check(i,false))})};
+tg('bEn','en','hideEn');tg('bZh','zh','hideZh');tg('bCase','ci');
+const rb=document.getElementById('bReset');let arm=0;
+rb.addEventListener('click',()=>{if(!arm){arm=1;rb.textContent='再点一次确认清空';setTimeout(()=>{arm=0;rb.textContent='全部清空'},3000);return}
+  arm=0;rb.textContent='全部清空';st.t={};save();S.forEach((_,i)=>{document.getElementById('t'+i).value='';check(i,false)})});
+}
+</script>
+</body>
+</html>
