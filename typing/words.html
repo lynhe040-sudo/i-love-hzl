@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考前易错词打字练习</title>
+<meta name="claude:search" content="An IELTS exam-eve drill of misspelled words, common grammar slips and high-level phrases taken from one student's Task 1 and Task 2 essays. Each row shows the Chinese meaning and the old mistake, and you type the correct English; every letter is checked green or red as you go. Works like a vocabulary typing tutor, with a recall mode that hides the answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+SC:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: exam-eve flashcards, brisk and encouraging
+   IDEA: a corrected exam script turned into a drill sheet: old mistake struck in red pen, right answer to copy
+   PICTURE: the rows themselves, letters turning green as they are typed
+   COLOUR and TYPE: white paper, ink black, highlighter yellow, pen green/red; Source Serif 4 + Noto Sans SC + JetBrains Mono
+   LAYOUT: sticky progress and section links, then dense two-column rows that stack on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171a);--paper:light-dark(#ffffff,#1d2024);--ink:light-dark(#1b1b1b,#ecebe6);
+--mute:light-dark(#6b6b6b,#9a9a96);--rule:light-dark(#e6e2d6,#2c3036);--hl:light-dark(#ffe866,#6b5a0a);
+--hl-ink:light-dark(#1b1b1b,#fff6c8);--ok:light-dark(#1f8a4c,#5fd38f);--ok-bg:light-dark(#e3f6ea,#173426);
+--bad:light-dark(#d1302a,#ff7b72);--bad-bg:light-dark(#fde3e1,#3d1b1a);--focus:light-dark(#2457d6,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Serif 4","Noto Sans SC",Georgia,serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:32px 0 14px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);font:15px/1.6 "Noto Sans SC",sans-serif;margin:0;max-width:70ch}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}
+.meter{flex:1 1 200px;height:10px;background:var(--rule);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{font:600 14px "Noto Sans SC",sans-serif;white-space:nowrap}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px "Noto Sans SC",sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+nav.scroll{display:flex;flex-wrap:nowrap!important;gap:8px;overflow-x:auto;padding:10px 0 4px}
+nav.scroll a{flex:none;font:600 14px "Noto Sans SC",sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;background:var(--paper)}
+nav.scroll a b{color:var(--ok);font-weight:600;margin-left:6px}
+html{scroll-padding-top:120px}
+section{padding:22px 0 6px}
+h2{font-size:clamp(22px,3.6vw,30px);line-height:1.1;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+h2 small{font:600 14px "Noto Sans SC",sans-serif;color:var(--mute)}
+.desc{font:14.5px/1.6 "Noto Sans SC",sans-serif;color:var(--mute);margin:0 0 12px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px 8px}
+.row.done{border-color:var(--ok);background:var(--ok-bg)}
+.top{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font:14.5px/1.5 "Noto Sans SC",sans-serif}
+.top .n{color:var(--mute);font-size:13px}
+.top s{color:var(--bad);text-decoration-thickness:1.5px;font-family:"Source Serif 4",serif}
+.top s::before{content:"✗ ";text-decoration:none;display:inline}
+.en{font-size:18px;font-weight:600;margin:2px 0 6px}
+.en mark{background:var(--hl);color:var(--hl-ink);border-radius:3px;padding:0 2px}
+.ip{display:flex;gap:6px}
+input{flex:1;width:100%;font:16px "JetBrains Mono",ui-monospace,monospace;padding:8px 10px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);min-height:44px}
+.row.done input{border-color:var(--ok)}
+.ip button{min-height:44px;padding:0 10px;font-size:13px}
+.ck{font:14px/1.7 "JetBrains Mono",ui-monospace,monospace;min-height:1.7em;margin-top:4px;word-break:break-word;white-space:pre-wrap}
+.ck span{color:var(--mute);opacity:.5}
+.ck .g{color:var(--ok);opacity:1}
+.ck .r{color:var(--bad);background:var(--bad-bg);opacity:1}
+.ck .x{color:var(--bad);opacity:1;text-decoration:line-through}
+.recall .row:not(.done):not(.peek) .en{filter:blur(7px);user-select:none}
+.recall .row:not(.done):not(.peek) .ck span:not(.g):not(.r):not(.x){visibility:hidden}
+.todo .row.done{display:none}
+footer{color:var(--mute);font:13px "Noto Sans SC",sans-serif;padding:24px 0 48px}
+@media(max-width:700px){.rows{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>考前冲刺 · 易错词和高级表达打字</h1>
+  <p class="sub">全部从你的大作文、小作文和老师批改里整理出来。每条上面是中文和你以前写错的样子（红色划掉的），照着下面的正确英文打一遍，每个字母实时检查。按 <b>Enter</b> 跳到下一条。</p>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+  <span class="stat" id="st"></span>
+  <div class="tg">
+    <button id="bRe" aria-pressed="false" title="模糊英文答案，只看中文和错误写法来默写">默写模式</button>
+    <button id="bTodo" aria-pressed="false">只看没打对的</button>
+    <button id="bCase" aria-pressed="false">忽略大小写</button>
+    <button id="bReset">全部清空</button>
+  </div>
+</div><nav class="scroll wrap" id="nav"></nav></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap">进度保存在这个浏览器里。默写模式下点“看”可以偷看一眼答案。练习框不能粘贴。考试加油！</footer>
+
+<script>
+{
+const D=[
+{id:"spell",t:"一、拼写错误",d:"你作文里真实拼错或写错形式的词。这一组最重要，每个都要能闭着眼睛打对。",x:[
+["statistical data","统计数据（形容词修饰 data）","statistic data"],
+["clothes dryer","干衣机","clothers dryer"],
+["proportion","比例","porportion / proport"],
+["Turning to","再来看…（转折段落）","Turing to"],
+["home appliances","家用电器","home applicances"],
+["the highest percentage","最高的百分比","the hightest percentage"],
+["traditional skills","传统技能","traditioanl skills"],
+["have not been forgotten","没有被遗忘","have not neen forgotten"],
+["business managers","企业管理者","bussniss managers"],
+["especially","尤其","expecially"],
+["receive messages","接收信息","recieve messages"],
+["a very serious problem","一个非常严重的问题","a very series question"],
+["more convenient","更方便","more confident"],
+["car manufacturers","汽车制造商","car manufactures"],
+["grew from 0.75$ to 1.1$","从…增长到…","grew form"],
+["the latter","后者","the later"],
+["this essay will examine","本文将探讨","this writhing will examine"],
+["relieve traffic jams","缓解交通拥堵（relieve 是动词）","relief traffic jam"],
+["environmental protection","环境保护（protection 是名词）","environmental protect"],
+["some African countries","一些非洲国家","some Africa countries"],
+["Australian men and women","澳大利亚男性和女性","Australian（作名词时要加 s：Australians）"],
+["In terms of","就…而言","In term of"],
+["Apart from that","除此之外","Apart of that"],
+["every day","每天（副词，两个词）","everyday"],
+["employment","就业（不可数，不加 s）","employments"],
+["exchanging messages","交流信息（复数）","exchanging message"],
+["the selling price of bananas","香蕉的售价","the sell price"],
+["as time goes by","随着时间推移","alone time passing by"],
+["weekly consumption of fish","每周鱼的消费量（吃的量用 consumption）","weekly outlay / expenditure of fish"],
+["the number of male readers","男性读者的数量","the number of male reading books"]]},
+{id:"gram",t:"二、语法易错搭配",d:"写作里反复出现的语法坑：动名词、单复数、时态、主谓一致、固定介词。",x:[
+["Some traditional skills have been ignored","一些传统技能已被忽视","Some of traditional skills have be ignored"],
+["people should not forget","人们不应该忘记","should not to forget"],
+["technological advances make","科技进步使…（主谓一致）","technology advances makes"],
+["the development of technology has impacted","科技的发展影响了（主语是 development，单数）","have impacted"],
+["digital tools have made","数字工具让…（主语复数）","digital tools has made"],
+["I partially agree with the statement that","我部分同意…的说法","agree with statement that"],
+["spend on keeping a healthy lifestyle","把…花在保持健康生活上","spend in keep a healthy living"],
+["little energy","很少的精力（不可数用 little）","few experience"],
+["After returning home","回到家后","After back home"],
+["Even at weekends","即使在周末","even if at weekend"],
+["not to mention","更不用说","not mention to"],
+["so they have little time left","所以他们几乎没时间了（表结果用 so）","so that they leave no time"],
+["save time on cooking","节省做饭的时间","save time in make food"],
+["plan a weekly menu on Monday","周一定好一周菜单","listing a week menu in the Monday"],
+["reduce the risk of","降低…的风险","reduce risk of"],
+["takes some time and effort","花一些时间和精力（effort 不可数）","time and efforts"],
+["although maintaining a wholesome lifestyle","尽管保持健康的生活方式（动名词做主语）","although maintain"],
+["avoid using digital tools","避免使用数字工具","avoid to use"],
+["rather than stopping using technology","而不是停止使用科技","rather than stop use technology"],
+["a slight increase to 1000 miles","小幅增长到…（形容词修饰名词）","a slightly increase"],
+["a slow increase to 43.1%","缓慢增长到…","a slowly increase"],
+["followed by an increase to 18%","随后增长到…","followed by a going up to"],
+["reaching 46.7%","达到 46.7%（reach 不加 at）","reaching at"],
+["then remained constant","然后保持不变（过去时）","then remain constant"],
+["before falling thereafter","之后开始下降（介词后加 v-ing）","before fall"],
+["the number of jobs decreased","工作数量下降了（别漏主语）","decreased（缺主语）"],
+["over the final 20 years","最后 20 年","in the last 20 years"],
+["over the whole period","在整个时间段（指整张图）","during whole time"],
+["there were no data for air conditioners","没有空调的数据","air conditioner were no data"],
+["whose figure dramatically decreased","其数据急剧下降","which figure"],
+["the majority of home appliances","大多数家电","the most number of"],
+["a large number of employees","大量员工（可数名词）","a large amount of employees"],
+["a large amount of money","大量的钱（不可数名词）","—"],
+["have attracted public attention","引起了公众关注","have being attracted"],
+["which is far from the city centre","离市中心很远的（which 不是 where）","where is far from"],
+["I am inclined to agree with","我倾向于同意","I am prefer to agree"],
+["play a greater role in","发挥更大的作用","rule a greater role"],
+["There is a reason why","有一个原因说明…（单数加 a）","There is reason why"],
+["avoid studying","逃避学习（介词/动词后加 v-ing）","avoid study"],
+["society is not safe","社会不安全（泛指社会不加 the；用形容词）","the society is not safety"],
+["may resort to stealing food","可能会不得不偷食物","lead to stole foods"],
+["It seems to me that","在我看来","It is seems to me"],
+["rise - rose - risen","上升（不规则动词）","raise / rised"],
+["steal - stole - stolen","偷（不规则动词）","stealed"],
+["fall - fell - fallen","下降（不规则动词）","falled"],
+["overtake - overtook - overtaken","超过（不规则动词）","overtaked"]]},
+{id:"t2",t:"三、大作文高级表达",d:"老师给的替换词、话题短语和模板句，考试直接能用。",x:[
+["There is a widespread phenomenon that","有一个普遍现象…（开头模板）"],
+["As far as I am concerned","在我看来（模板）"],
+["In contemporary society","在当代社会"],
+["Admittedly","诚然，不可否认"],
+["It is undeniable that","不可否认的是"],
+["play a vital role in almost every aspect of modern life","在现代生活几乎每个方面起关键作用"],
+["of paramount importance","至关重要"],
+["the increasing reliance on technology","对科技日益增加的依赖"],
+["technological advances","科技进步（= technical innovation）"],
+["a minimal lifestyle","极简的生活方式"],
+["intricate daily life","复杂的日常生活"],
+["indispensable to modern life","对现代生活不可或缺"],
+["integral to daily life","日常生活中不可或缺"],
+["glued to their screens","手机不离手"],
+["hooked on gaming","沉迷游戏"],
+["take a toll on eyesight","损害视力"],
+["buried under an avalanche of information","被铺天盖地的信息淹没"],
+["Misinformation spreads like wildfire","虚假信息像野火一样蔓延"],
+["disrupt the labour market","冲击劳动力市场"],
+["cutting-edge technology","尖端技术"],
+["Automation has displaced workers","自动化取代了工人"],
+["The digital divide excludes many elderly people","数字鸿沟把很多老人排除在外"],
+["streamline everyday tasks","简化日常事务"],
+["a double-edged sword","一把双刃剑"],
+["maintain contact with their families","与家人保持联系"],
+["a godsend","天赐之物"],
+["make remote work feasible","让远程办公成为可能"],
+["work themselves to the bone","拼命工作"],
+["sedentary lifestyles","久坐不动的生活方式"],
+["prevention is better than cure","预防胜于治疗"],
+["a healthy, balanced diet","健康均衡的饮食"],
+["reduce the financial burden on their families","减轻家庭的经济负担"],
+["conducive to learning","有助于学习"],
+["acquire a wealth of knowledge","获得大量知识"],
+["foster critical thinking","培养批判性思维"],
+["a mind-numbing lecture","枯燥到令人麻木的课"],
+["apply oneself diligently","勤奋用功"],
+["retain information","记住信息"],
+["be proficient in a subject","精通某一科目"],
+["theory divorced from practice","脱离实践的理论"],
+["be superseded by virtual learning platforms","被线上学习平台取代"],
+["give way to digital alternatives","让位于数字化替代品"],
+["face-to-face lessons","面对面授课"],
+["take a year off to work or travel","休学一年去工作或旅行"],
+["embark on tertiary education","开始接受高等教育"],
+["merits and demerits","优点和缺点"],
+["disparities between countries","国家之间的差异"],
+["grow less apparent","变得不那么明显"],
+["tackle environmental concerns","应对环境问题"],
+["ecological damage","生态破坏"],
+["members of the public","公众"],
+["act on their own initiative","主动采取行动"],
+["add up to a big difference","累积起来产生很大影响"],
+["water scarcity","水资源短缺"],
+["commit a crime","犯罪（= violate the law）"],
+["innately evil","天生邪恶（= inherently bad）"],
+["opt for reusable products","选择可重复使用的产品"],
+["the benefits outweigh the drawbacks","利大于弊"]]},
+{id:"t1",t:"四、小作文句型",d:"图表题的开头、总结、描述趋势和对比，每次小作文都用得上。",x:[
+["The line chart illustrates statistical data about","这张线图展示了…的统计数据"],
+["Overall, it is clear that","总体来看，很明显"],
+["show rising trends","呈上升趋势"],
+["the trend of decrease","下降趋势"],
+["followed by a slight increase to","随后小幅增长到"],
+["18% and 55% respectively","分别是 18% 和 55%"],
+["from 8% and 48% a decade earlier","从十年前的 8% 和 48%"],
+["An opposite pattern can be seen in","…呈现相反的趋势"],
+["Turning to refrigerators","再来看冰箱"],
+["the highest percentage belonged to","最高的比例属于…"],
+["remained static at 94%","保持在 94% 不变"],
+["remained constant at the same level","保持在同一水平"],
+["rose significantly from 52% to 88%","从 52% 大幅升至 88%"],
+["grew slightly from 90% to 95%","从 90% 小幅增至 95%"],
+["dramatically decreased from 88% to 52%","从 88% 骤降至 52%"],
+["surged from 3000 to 10000","从 3000 激增到 10000"],
+["slumped back to 8000","回落到 8000"],
+["overtook beef to become the most consumed","超过牛肉成为消费最多的"],
+["exceeding the figure for women to take the lead","超过女性数据，跃居第一"],
+["reached a peak in 1980","在 1980 年达到顶峰"],
+["with minor fluctuations between 1.25$ and 1.55$","在 1.25 到 1.55 之间小幅波动"],
+["the former ... the latter","前者……后者"],
+["by far the dominant mode of travel","目前为止最主要的出行方式"],
+["remaining the lowest among the four categories","在四类中始终最低"],
+["in the 15-24 age group","在 15 到 24 岁年龄组"],
+["among women aged 55 to 64","在 55 到 64 岁的女性中"],
+["whilst","而（= while，英式）"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ielts-typing-words-v1';
+let st={t:{},re:false,todo:false,ci:false};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const all=[];D.forEach(s=>s.x.forEach((x,j)=>all.push({k:s.id+j,sec:s.id,en:x[0],zh:x[1],wr:x[2]&&x[2]!=='—'?x[2]:''})));
+document.getElementById('nav').innerHTML=D.map(s=>`<a href="#${s.id}">${esc(s.t.slice(2))}<b id="nv-${s.id}"></b></a>`).join('');
+document.getElementById('main').innerHTML=D.map(s=>`<section id="${s.id}"><h2>${esc(s.t)} <small id="sc-${s.id}"></small></h2><p class="desc">${esc(s.d)}</p><div class="rows">${
+ all.filter(a=>a.sec===s.id).map((a,j)=>`<div class="row" id="r-${a.k}"><div class="top"><span class="n">${j+1}</span><span>${esc(a.zh)}</span>${a.wr?`<s>${esc(a.wr)}</s>`:''}</div>
+ <div class="en">${esc(a.en)}</div>
+ <div class="ip"><input id="i-${a.k}" data-k="${a.k}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(a.zh)}"><button class="pk" data-p="${a.k}" title="偷看答案">看</button></div>
+ <div class="ck" id="c-${a.k}" aria-hidden="true"></div></div>`).join('')}</div></section>`).join('');
+const same=(a,b)=>st.ci?a.toLowerCase()===b.toLowerCase():a===b;
+function check(a){
+  const typed=document.getElementById('i-'+a.k).value,t=a.en;let h='',bad=0;
+  for(let j=0;j<t.length;j++){
+    if(j<typed.length){if(same(typed[j],t[j]))h+=`<span class="g">${esc(t[j])}</span>`;else{bad++;h+=`<span class="r">${t[j]===' '?'␣':esc(t[j])}</span>`}}
+    else h+=`<span>${esc(t[j])}</span>`;
+  }
+  if(typed.length>t.length)h+=`<span class="x">${esc(typed.slice(t.length))}</span>`;
+  document.getElementById('c-'+a.k).innerHTML=typed?h:'';
+  const done=!bad&&typed.length===t.length;
+  document.getElementById('r-'+a.k).classList.toggle('done',done);
+  return done;
+}
+function total(){
+  let n=0;
+  D.forEach(s=>{const its=all.filter(a=>a.sec===s.id),d=its.filter(a=>document.getElementById('r-'+a.k).classList.contains('done')).length;n+=d;
+    document.getElementById('sc-'+s.id).textContent=`${d} / ${its.length}`;document.getElementById('nv-'+s.id).textContent=`${d}/${its.length}`});
+  document.getElementById('mt').style.width=(n/all.length*100)+'%';
+  document.getElementById('st').textContent=n===all.length?`🎉 ${n} / ${all.length} 全部打对！`:`${n} / ${all.length} 条打对`;
+}
+all.forEach((a,idx)=>{
+  const el=document.getElementById('i-'+a.k);el.value=st.t[a.k]||'';check(a);
+  el.addEventListener('input',()=>{st.t[a.k]=el.value;save();check(a);total()});
+  el.addEventListener('paste',e=>e.preventDefault());
+  el.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
+    for(let m=idx+1;m<all.length;m++){const r=document.getElementById('r-'+all[m].k);if(!r.classList.contains('done')){const n=document.getElementById('i-'+all[m].k);n.focus({preventScroll:true});n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});break}}});
+});
+total();
+document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const r=document.getElementById('r-'+b.dataset.p);r.classList.add('peek');setTimeout(()=>r.classList.remove('peek'),2000);document.getElementById('i-'+b.dataset.p).focus()});
+const tg=(id,k,cls)=>{const b=document.getElementById(id);const ap=()=>{b.setAttribute('aria-pressed',st[k]);if(cls)document.body.classList.toggle(cls,st[k])};ap();
+  b.addEventListener('click',()=>{st[k]=!st[k];save();ap();if(k==='ci'){all.forEach(check);total()}})};
+tg('bRe','re','recall');tg('bTodo','todo','todo');tg('bCase','ci');
+const rb=document.getElementById('bReset');let arm=0;
+rb.addEventListener('click',()=>{if(!arm){arm=1;rb.textContent='再点一次确认';setTimeout(()=>{arm=0;rb.textContent='全部清空'},3000);return}
+  arm=0;rb.textContent='全部清空';st.t={};save();all.forEach(a=>{document.getElementById('i-'+a.k).value='';check(a)});total()});
+}
+</script>
+</body>
+</html>
