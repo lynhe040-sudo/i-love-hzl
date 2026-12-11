@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小作文范句打字练习</title>
+<meta name="claude:search" content="Seven corrected IELTS Task 1 reports on tables, line charts and a bar chart, split into sentences, each with a Chinese translation, highlighted vocabulary notes and a typing box. As you type, every letter is checked and coloured green or red, with accuracy and progress shown. Works like a typing tutor on lined exam paper, with a recall mode that hides the English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+SC:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study desk, focused, encouraging
+   IDEA: an exam answer sheet marked with a highlighter and a red/green pen
+   PICTURE: the sentence cards themselves, letters lighting up as you type
+   COLOUR and TYPE: white paper, ink black, highlighter yellow, pen green/red; Source Serif 4 + Noto Sans SC
+   LAYOUT: one centred column of ruled cards, sticky progress strip on top */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171a);--paper:light-dark(#ffffff,#1d2024);--ink:light-dark(#1b1b1b,#ecebe6);
+--mute:light-dark(#6b6b6b,#9a9a96);--rule:light-dark(#e6e2d6,#2c3036);--hl:light-dark(#ffe866,#6b5a0a);
+--hl-ink:light-dark(#1b1b1b,#fff6c8);--ok:light-dark(#1f8a4c,#5fd38f);--ok-bg:light-dark(#e3f6ea,#173426);
+--bad:light-dark(#d1302a,#ff7b72);--bad-bg:light-dark(#fde3e1,#3d1b1a);--focus:light-dark(#2457d6,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Serif 4","Noto Sans SC",Georgia,serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:36px 0 18px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);font-family:"Noto Sans SC",sans-serif;font-size:15px;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.meter{flex:1 1 220px;height:10px;background:var(--rule);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{font:600 14px "Noto Sans SC",sans-serif;white-space:nowrap}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+button,.chk{font:600 14px "Noto Sans SC",sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:22px 0 60px;display:grid;gap:22px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:20px 22px 18px;position:relative;
+background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 14px}
+.card.done{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-bg)}
+.no{font:600 13px "Noto Sans SC",sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.no b{color:var(--ok)}
+.en{font-size:19px;line-height:32px;margin:0}
+.en mark{background:var(--hl);color:var(--hl-ink);padding:0 2px;border-radius:3px;font-weight:600}
+.zh{font-family:"Noto Sans SC",sans-serif;font-size:15.5px;line-height:32px;margin:2px 0 8px;color:var(--ink);opacity:.85}
+.voc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 14px;padding:0;list-style:none}
+.voc li{font:14px/1.4 "Noto Sans SC",sans-serif;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 8px}
+.voc li b{font-family:"Source Serif 4",serif}
+.voc li.key b{background:var(--hl);color:var(--hl-ink);padding:0 3px;border-radius:2px}
+.note{font:14px/1.5 "Noto Sans SC",sans-serif;color:var(--mute);border-left:3px solid var(--hl);padding:2px 0 2px 10px;margin:-6px 0 14px}
+textarea{width:100%;font:16px/1.6 "JetBrains Mono",ui-monospace,monospace;padding:10px 12px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);resize:vertical;min-height:72px}
+textarea::placeholder{color:var(--mute);font-family:"Noto Sans SC",sans-serif}
+.chkline{font:15px/1.9 "JetBrains Mono",ui-monospace,monospace;margin:10px 0 6px;word-break:break-word;white-space:pre-wrap}
+.chkline span{color:var(--mute);opacity:.55}
+.chkline .g{color:var(--ok);opacity:1}
+.chkline .r{color:var(--bad);background:var(--bad-bg);opacity:1;text-decoration:underline wavy}
+.chkline .c{opacity:1;box-shadow:inset 0 -2px var(--focus);color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:14px "Noto Sans SC",sans-serif;color:var(--mute)}
+.fb .warn{color:var(--bad);font-weight:600}
+.fb .okk{color:var(--ok);font-weight:600}
+.fb button{min-height:34px;padding:0 10px;font-size:13px;margin-left:auto}
+.hideEn .en,.hideEn .chkline span:not(.g):not(.r){filter:blur(6px);user-select:none}
+.hideEn .card.done .en{filter:none}
+.hideZh .zh{display:none}
+.sec{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:18px 0 0}.q{margin:0;padding:12px 16px;border-radius:10px;background:var(--hl);color:var(--hl-ink);font-size:15.5px;font-style:italic}
+footer{color:var(--mute);font:13px "Noto Sans SC",sans-serif;padding-bottom:40px}
+@media(max-width:600px){.en{font-size:17px}.card{padding:16px 14px}.bar .wrap{gap:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>小作文范句 · 逐句打字练习</h1>
+  <p class="sub">你写过的 7 篇小作文，按老师批改订正成正确句子，共 47 句。黄色高亮是重点句型和改错点，每句下面的灰色提示说明改了什么；在每句下面的框里照着打，每个字母实时检查：<span style="color:var(--ok)">绿色正确</span>，<span style="color:var(--bad)">红色打错</span>。</p>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+  <span class="stat" id="st">0 / 47 句完成</span>
+  <div class="tg">
+    <button id="bEn" aria-pressed="false" title="模糊英文原句，只看中文默写">默写模式</button>
+    <button id="bZh" aria-pressed="false">隐藏中文</button>
+    <button id="bCase" aria-pressed="false" title="大小写不算错">忽略大小写</button>
+    <button id="bReset">全部清空</button>
+  </div>
+</div></div>
+<main class="wrap" id="list"></main>
+<footer class="wrap">打完一句（全部正确）会自动跳到下一句。打字内容保存在本浏览器里，刷新也不会丢。练习框里禁止粘贴，请老老实实自己打 :)</footer>
+
+<script>
+{
+const S=[
+{h:"1. 伦敦家电拥有率（表格）",q:"The table shows the ownership of various home appliances in London between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+ en:"This table illustrates statistical data about the ownership of various home appliances in London between 2000 and 2020.",
+ zh:"该表格展示了 2000 年至 2020 年间伦敦各类家用电器拥有率的统计数据。",
+ v:[["illustrate","展示，说明"],["statistical","统计的（注意拼写）",1],["ownership","拥有（率）"],["home appliances","家用电器"]],
+ n:"拼写：statistic → statistical（形容词修饰 data）。"},
+{en:"Overall, the percentage of ownership of the majority of home appliances in London shows rising trends, including air conditioners, clothes dryers, computers, refrigerators as well as washing machines.",
+ zh:"总体来看，伦敦大多数家用电器的拥有率都呈上升趋势，包括空调、干衣机、电脑、冰箱和洗衣机。",
+ v:[["the majority of","大多数",1],["percentage","百分比",1],["show rising trends","呈上升趋势"],["including","包括（= such as / involving）",1]],
+ n:"改动：the most number → the percentage … the majority of；电器名称用复数。"},
+{en:"Apart from that, the percentage of telephone ownership decreased significantly, while that of televisions remained at the same level during this period.",
+ zh:"除此之外，电话的拥有率大幅下降，而电视的拥有率在此期间保持在同一水平。",
+ v:[["Apart from that","除此之外"],["significantly","显著地",1],["that of","…的那个（指代前面的 percentage）"],["remain at the same level","保持在同一水平"]],
+ n:"改动：percentage of home appliances in telephone → percentage of telephone ownership；the same point → the same level。"},
+{en:"In terms of rising ownership, it is clear that there were no data for air conditioners and clothes dryers in 2000, followed by an increase to 18% and 55% respectively in 2020, from 8% and 48% a decade earlier.",
+ zh:"就拥有率上升的电器而言，显然 2000 年没有空调和干衣机的数据，此后分别从十年前的 8% 和 48% 增长到 2020 年的 18% 和 55%。",
+ v:[["In terms of","就…而言（后接分类）",1],["it is clear that","显然"],["no data for","没有…的数据"],["followed by an increase to","随后增长到"],["respectively","分别地"],["a decade earlier","十年前"]],
+ n:"改动：In terms of 后面接分类；were no data → there were no data for；a going up → an increase；补上 2010 年的数据（数据充足）。"},
+{en:"Turning to refrigerators, the highest percentage belonged to them throughout the period, rising slightly from 98% to 99% between 2000 and 2020.",
+ zh:"再看冰箱，其拥有率在整个期间始终最高，从 2000 年的 98% 小幅升至 2020 年的 99%。",
+ v:[["Turning to","再来看（注意拼写）",1],["the highest percentage belonged to","最高的比例属于…",1],["throughout the period","在整个期间"],["slightly","轻微地",1]],
+ n:"改动：Turing → Turning；there is remaining the highest percentage during whole time → the highest percentage belonged to them。"},
+{en:"Besides, the proportion of computer ownership rose significantly from 52% to 88%, whilst that of washing machines grew slightly from 90% to 95%.",
+ zh:"此外，电脑的拥有比例从 52% 大幅上升到 88%，而洗衣机则从 90% 小幅增长到 95%。",
+ v:[["proportion","比例（注意拼写）",1],["rose significantly","显著上升"],["whilst","而（= while，英式）"],["grew slightly","小幅增长"]],
+ n:"拼写：proport → proportion。"},
+{en:"An opposite pattern can be seen in telephones, whose figure dramatically decreased from 88% to 52%.",
+ zh:"电话则呈现相反的趋势，其数据从 88% 骤降到 52%。",
+ v:[["An opposite pattern can be seen in","…呈现相反的趋势"],["whose figure","它的数据",1],["dramatically","急剧地",1]],
+ n:"改动：删除冗余的 ownership of various home appliances in；which figure → whose figure。"},
+{en:"The proportion of television ownership was 94% in both 2000 and 2020, despite a slight rise to 97% in 2010.",
+ zh:"电视的拥有比例在 2000 年和 2020 年都是 94%，尽管 2010 年曾小幅升至 97%。",
+ v:[["in both A and B","在A和B中都"],["despite","尽管（后接名词）"],["a slight rise to","小幅上升到"]],
+ n:"改动：删除冗余的 of home appliances ownership；原句 remained static at 94% 不准确（2010 年是 97%），补上中间年份的数据。"},
+{h:"2. 图书馆借阅量（线图）",q:"The line graph below shows the number of books read at Burnaby Public Library, 2011–2014.",
+ en:"The line chart illustrates the number of books read at Burnaby Public Library from 2011 to 2014.",
+ zh:"这张线图展示了 2011 年至 2014 年本拿比公共图书馆的图书阅读量。",
+ v:[["The line chart illustrates","线图展示了",1],["the number of books read","阅读的图书数量"]],
+ n:"改动：statistic data about number of → the number of（statistic 拼写错，并且这里不需要 data）。"},
+{en:"Overall, the number of books read by both men and women rose between 2011 and 2014, but the growth for men was much greater.",
+ zh:"总体来看，2011 年到 2014 年男女的阅读量都有所上升，但男性的增幅大得多。",
+ v:[["both men and women","男性和女性都"],["the growth for men","男性的增长",1],["much greater","大得多"]],
+ n:"改动：the number in both genders → the number of books read by both men and women；原来一整句太长，拆成两句。"},
+{en:"As a result, the number of books read by men overtook that of women after 2013 and remained at the forefront in 2014.",
+ zh:"因此，男性的阅读量在 2013 年之后超过了女性，并在 2014 年保持领先。",
+ v:[["overtook that of women","超过了女性的（数量）",1],["remain at the forefront","保持领先",1]],
+ n:"改动：which is shown that → As a result；the number of male reading books → the number of books read by men。"},
+{en:"In terms of books read by women, the figure increased significantly from 5,000 to 8,000 in the first year, followed by a slight rise from 8,000 to 10,000 between 2012 and 2013.",
+ zh:"就女性而言，第一年阅读量从 5000 本大幅升至 8000 本，随后在 2012 到 2013 年间从 8000 本小幅增至 10000 本。",
+ v:[["In terms of","就…而言",1],["increased significantly","大幅增长"],["followed by a slight rise","随后小幅上升",1]],
+ n:"改动：the data of women books read → books read by women；a slight going up between 8000 and 10000 → a slight rise from 8,000 to 10,000。"},
+{en:"However, a clear drop can be seen after 2013, when the number slumped back to 8,000 in 2014.",
+ zh:"然而，2013 年之后出现了明显下降，2014 年回落到 8000 本。",
+ v:[["a clear drop can be seen","可以看到明显的下降",1],["slumped back to","回落到",1]],
+ n:"改动：删掉多余的 it is；slump → slumped（过去时）。"},
+{en:"An opposite pattern can be seen in men: the number of books they read doubled from 3,000 in the first year and kept rising, reaching 14,000 in 2014, about 6,000 more than women.",
+ zh:"男性则呈相反趋势：阅读量第一年从 3000 本翻倍，之后持续上升，2014 年达到 14000 本，比女性多约 6000 本。",
+ v:[["An opposite pattern can be seen in","…呈现相反的趋势",1],["doubled","翻了一倍",1],["kept rising","持续上升"],["about 6,000 more than","比…多大约 6000"]],
+ n:"按你的笔记（男性 3000 → 翻倍 → 9500 → 14000，领先约 6000）重写。原文写“前两年从 3000 涨到 10000”，和笔记里 2013 年 9500 对不上，我没看到原图，考前请对照图表核对。"},
+
+{h:"3. 成人出行里程（表格）",
+ en:"The table illustrates the average distance in miles travelled by adults each year, by mode of travel, in 1977 and 2007.",
+ zh:"该表格展示了 1977 年和 2007 年成年人每年按出行方式划分的平均出行英里数。",
+ v:[["the average distance travelled","平均出行距离",1],["by mode of travel","按出行方式",1]],
+ n:"改动：average distance of travelling by adults → the average distance travelled by adults；both 1977 and 2007 → in 1977 and 2007。"},
+{en:"Overall, cars were by far the dominant mode of travel in both years, while the distances covered by walking, bicycle, motorcycle and bus showed a falling trend.",
+ zh:"总体来看，汽车在两年中都是最主要的出行方式，而步行、自行车、摩托车和公交车的出行距离呈下降趋势。",
+ v:[["by far the dominant mode of travel","目前为止最主要的出行方式",1],["the distances covered by","…行驶的距离"],["showed a falling trend","呈下降趋势",1]],
+ n:"改动：there was an increase … in travel way 意思不清，删掉；The figure … shows → showed（过去的数据用过去时）。"},
+{en:"It is clear that the average annual distance travelled by car rose significantly from 3,500 to 7,100 miles, whereas the figure for trains was only 900 miles in 1977, followed by a slight increase to 1,000 miles in 2007.",
+ zh:"很明显，开车的年均里程从 3500 英里大幅升至 7100 英里，而火车在 1977 年只有 900 英里，2007 年小幅增至 1000 英里。",
+ v:[["average annual distance","年均距离"],["the figure for trains","火车的数据",1],["a slight increase","小幅增长（形容词 slight）",1]],
+ n:"改动：train only has → the figure for trains was（过去时）；a slightly increase → a slight increase。"},
+{en:"Apart from that, the average distance travelled by taxi rose considerably from 200 to 800 miles over these three decades.",
+ zh:"除此之外，出租车的平均出行里程在这三十年间从 200 英里大幅增至 800 英里。",
+ v:[["Apart from that","除此之外"],["rose considerably","显著上升",1],["over these three decades","在这三十年间"]],
+ n:"改动：the taxi average mile largely rose → the average distance travelled by taxi rose considerably。"},
+{en:"An opposite pattern can be seen in other modes of transport: the distance walked fell from 400 to 300 miles, and the figure for bicycles decreased from 100 to 80 miles.",
+ zh:"其他交通方式则呈相反趋势：步行距离从 400 英里降到 300 英里，自行车则从 100 英里降至 80 英里。",
+ v:[["other modes of transport","其他交通方式",1],["the distance walked","步行的距离"],["decreased from … to …","从…下降到…"]],
+ n:"改动：other transport ways → other modes of transport；冒号后面的两个分句用 and 连接。"},
+{en:"Similarly, the distance travelled by motorcycle dropped slightly from 100 to 90 miles between 1977 and 2007.",
+ zh:"同样，摩托车的出行里程在 1977 年到 2007 年间从 100 英里小幅降到 90 英里。",
+ v:[["Similarly","同样地",1],["dropped slightly","小幅下降"]],
+ n:"改动：dropped between 100 and 90 → dropped from 100 to 90（between 表示区间，不表示变化）。"},
+
+{h:"4. 美国四个行业的就业人数（线图）",q:"The line chart shows information about the number of jobs in four sectors of the economy in the US between 1960 and 2020.",
+ en:"The line chart shows information about the number of jobs in four sectors of the economy in the US between 1960 and 2020.",
+ zh:"这张线图展示了 1960 年至 2020 年美国四个经济行业的就业人数。",
+ v:[["four sectors of the economy","四个经济行业",1],["the number of jobs","工作岗位数量"]]},
+{en:"Overall, the number of retail and healthcare jobs both increased to around 16 million by 2020, while agricultural employment decreased and manufacturing employment rose to a peak in 1980 before falling thereafter.",
+ zh:"总体来看，零售业和医疗行业的就业人数都增长到 2020 年的约 1600 万，而农业就业人数下降，制造业就业人数在 1980 年达到顶峰后开始下降。",
+ v:[["employment","就业（不可数）",1],["rose to a peak in 1980","在 1980 年达到顶峰",1],["before falling thereafter","之后开始下降",1]],
+ n:"老师批改：agriculture 和 healthcare 看错了线；healthcare employment decreased 应为 agricultural employment decreased；reach to the highest → a peak；before fall → before falling。"},
+{en:"Regarding the number of jobs in retail, the figure rose from 6 million to 15 million between 1960 and 2000, then increased slightly to about 16 million over the final 20 years.",
+ zh:"零售业方面，就业人数在 1960 年至 2000 年间从 600 万增至 1500 万，之后最后 20 年小幅增至约 1600 万。",
+ v:[["Regarding","关于"],["the figure","这一数据（替换主语）",1],["over the final 20 years","最后 20 年",1]],
+ n:"老师批改：went up 太口语，换成 rose；in the last 20 years → over the final 20 years。"},
+{en:"Looking at healthcare, healthcare employment rose from around 3 million to 16 million over the whole period.",
+ zh:"再看医疗行业，就业人数在整个期间从约 300 万增至 1600 万。",
+ v:[["Looking at","再看"],["over the whole period","在整个时间段",1]],
+ n:"老师批改：补上主语 healthcare employment；over the whole period 表示整张图的时间范围。"},
+{en:"An opposite pattern can be seen in agriculture, where the number of jobs decreased from 6 million to 3 million in the first 20 years, then remained constant for 20 years before going down slowly to around 2 million in 2020.",
+ zh:"农业则呈现相反的趋势，就业人数在前 20 年从 600 万降至 300 万，之后 20 年保持不变，然后缓慢下降到 2020 年的约 200 万。",
+ v:[["the number of jobs","工作数量（别漏主语）",1],["remained constant","保持不变",1],["before going down slowly","然后缓慢下降"]],
+ n:"老师批改：补上主语 the number of jobs；remain → remained；before 后面用 going（介词 + v-ing）。"},
+{en:"It is clear that the number of manufacturing jobs increased from 15 million to 20 million between 1960 and 1980, but it then decreased to about 13 million by 2020.",
+ zh:"很明显，制造业岗位在 1960 年到 1980 年间从 1500 万增至 2000 万，但之后下降到 2020 年的约 1300 万。",
+ v:[["manufacturing jobs","制造业岗位"],["but it then decreased","但之后下降了",1]],
+ n:"改动：whereas 用来对比两个不同对象；同一个对象先升后降，用 but … then。"},
+
+{h:"5. 香蕉价格（线图）",
+ en:"The line chart demonstrates the price of bananas in Japan, France, Germany and the USA from 1994 to 2004.",
+ zh:"这张线图展示了 1994 年至 2004 年日本、法国、德国和美国的香蕉价格。",
+ v:[["demonstrate","展示"],["the price of bananas","香蕉的价格",1],["the USA","美国（要加 the）"]],
+ n:"改动：sell price → price（sales 是销量，earning 是收入，都不是价格，全文统一用 price）；USA 前加 the。"},
+{en:"Overall, banana prices in Japan and the USA increased over the decade, whereas the price in France remained almost constant.",
+ zh:"总体来看，日本和美国的香蕉价格在这十年间上涨，而法国的价格几乎保持不变。",
+ v:[["over the decade","在这十年间",1],["remained almost constant","几乎保持不变",1]]},
+{en:"Apart from that, the price of bananas in Germany decreased slightly.",
+ zh:"除此之外，德国的香蕉价格小幅下降。",
+ v:[["decreased slightly","小幅下降"]],
+ n:"改动：the Germany selling → the price of bananas in Germany。"},
+{en:"In terms of Japan and the USA, the former saw its price rise significantly from around $1.80 to $3.70 in the first year, before decreasing sharply to $1.80 in 1997.",
+ zh:"就日本和美国而言，前者的价格第一年从约 1.80 美元大幅涨到 3.70 美元，随后在 1997 年骤降到 1.80 美元。",
+ v:[["the former","前者",1],["saw its price rise","价格上涨了",1],["before decreasing sharply","随后急剧下降",1]],
+ n:"改动：before sharp decreasing → before decreasing sharply（副词修饰动词）；美元符号写在数字前面：$1.80。"},
+{en:"It then grew to about $2.25 in 1999 and dropped to $1.60 in 2001, before finally increasing to $2.60 in 2004.",
+ zh:"随后在 1999 年涨到约 2.25 美元，2001 年跌到 1.60 美元，最后在 2004 年涨到 2.60 美元。",
+ v:[["then","随后"],["finally","最后（替换 At last）",1]],
+ n:"改动：drop → dropped；At last 一般表示“终于”，描述图表的最后阶段用 finally。"},
+{en:"Turning to the latter, the price of bananas grew from $0.75 to $1.10 during the first year, followed by some ups and downs at around $1.05 from 1995 to 1999, after which it remained at $1.05 until 2004.",
+ zh:"再看后者，香蕉价格第一年从 0.75 美元涨到 1.10 美元，1995 年到 1999 年在 1.05 美元左右上下波动，之后一直保持在 1.05 美元直到 2004 年。",
+ v:[["Turning to the latter","再看后者",1],["followed by some ups and downs","随后有些起伏",1],["after which","在那之后"],["remained at … until","一直保持在…直到"]],
+ n:"改动：the later → the latter（拼写）；form → from；which followed by → followed by；remain in the same point → remained at。"},
+{en:"It is clear that the price of bananas in France remained at $1.60 in the first three years, followed by some fluctuations at around $1.50 from 1997 to 2003, before rising back to $1.60 in the final year.",
+ zh:"很明显，法国的香蕉价格前三年保持在 1.60 美元，1997 年到 2003 年在 1.50 美元左右波动，最后一年回升到 1.60 美元。",
+ v:[["remained at","保持在"],["some fluctuations at around","在…左右波动",1],["rising back to","回升到"]],
+ n:"改动：remained in 1.6$ → remained at $1.60；rise and fall → some fluctuations。"},
+{en:"Germany was the only country that showed a general downward trend as time went by, with minor fluctuations between $1.25 and $1.55, before reaching $1.10 in 2004.",
+ zh:"德国是唯一一个随时间推移整体呈下降趋势的国家，价格在 1.25 到 1.55 美元之间小幅波动，2004 年降至 1.10 美元。",
+ v:[["the only country that","唯一一个…的国家",1],["a general downward trend","整体下降趋势",1],["as time went by","随着时间推移",1],["with minor fluctuations between","在…之间小幅波动"]],
+ n:"改动：There is a country who … which is Germany 太绕，直接以 Germany 作主语；国家用 that 不用 who；alone time passing by → as time went by。"},
+
+{h:"6. 鱼和肉的周消费量（线图）",q:"The line graph below shows weekly consumption of fish and three types of meat, 1979–2004 (grams per person).",
+ en:"The line chart demonstrates the weekly consumption of fish, lamb, chicken and beef per person from 1979 to 2004, measured in grams.",
+ zh:"这张线图展示了 1979 年至 2004 年人均每周鱼肉、羊肉、鸡肉和牛肉的消费量（单位：克）。",
+ v:[["weekly consumption","每周消费量",1],["per person","人均"],["measured in grams","以克为单位"]],
+ n:"改动：outlay（开销，指钱）→ consumption（吃的量）。下面的 expenditure / spending / expending 也全部换成 consumption。"},
+{en:"Overall, it is clear that chicken overtook beef to become the most consumed type of meat shortly after 1991.",
+ zh:"总体来看，很明显鸡肉在 1991 年后不久超过牛肉，成为消费量最大的肉类。",
+ v:[["overtook beef to become","超过牛肉成为",1],["the most consumed type of meat","消费最多的肉类",1],["shortly after","不久之后"]],
+ n:"改动：It 小写；merely after（仅仅在…之后）→ shortly after（…之后不久）。"},
+{en:"Apart from that, the consumption of lamb and fish showed a downward trend during this period.",
+ zh:"除此之外，羊肉和鱼的消费量在此期间呈下降趋势。",
+ v:[["showed a downward trend","呈下降趋势",1]],
+ n:"你的问题“overall 能不能用一般现在时”：描述图表本身可以用现在时（The chart shows…）；描述过去年份的数据用过去时更稳妥，所以写 showed。"},
+{en:"In terms of consumption in 1979, beef dominated at around 220 grams, followed by both chicken and lamb at 150 grams, while the lowest figure was for fish, at around 60 grams.",
+ zh:"就 1979 年的消费量而言，牛肉以约 220 克居首，鸡肉和羊肉都是 150 克，而鱼最少，约 60 克。",
+ v:[["dominated","占主导"],["followed by both … at","其次是…都为",1],["the lowest figure was for","最低的数据是…",1]],
+ n:"改动：1970 → 1979（图表从 1979 年开始）；the lowest spending → the lowest figure。"},
+{en:"By contrast, beef consumption declined after 1991, dropping to 175 grams in that year and falling to 100 grams in 2004.",
+ zh:"相比之下，牛肉消费量在 1991 年后下降，当年降至 175 克，到 2004 年降到 100 克。",
+ v:[["By contrast","相比之下",1],["declined","下降"],["dropping to … and falling to …","降到…又降到…"]],
+ n:"改动：fall → falling（与 dropping 并列）；2005 → 2004（图表到 2004 年结束）。"},
+{en:"The consumption of chicken increased from 150 grams to 250 grams, whereas that of lamb fell slowly from 150 grams to 60 grams over the given period.",
+ zh:"鸡肉消费量从 150 克增至 250 克，而羊肉则在此期间从 150 克缓慢降到 60 克。",
+ v:[["that of lamb","羊肉的（消费量）",1],["fell slowly","缓慢下降"],["over the given period","在所给时间段内",1]],
+ n:"改动：There are the expending of chicken increased → The consumption of chicken increased（there are 和 increased 两个谓语重复）。"},
+{en:"Besides, fish consumption decreased slightly from 60 grams to 40 grams, remaining the lowest among the four categories throughout the period.",
+ zh:"此外，鱼的消费量从 60 克小幅降到 40 克，在整个期间一直是四类中最低的。",
+ v:[["remaining the lowest among","在…中一直最低",1],["throughout the period","在整个期间"]]},
+
+{h:"7. 澳大利亚男女运动参与率（柱状图）",q:"The bar chart below shows the percentage of Australian men and women in different age groups who took part in sport.",
+ en:"The bar chart illustrates the proportion of Australian men and women in different age groups who participated in sport.",
+ zh:"这张柱状图展示了澳大利亚不同年龄段男性和女性参与体育运动的比例。",
+ v:[["The bar chart illustrates","柱状图展示了",1],["participated in sport","参与运动（= took part in）",1],["in different age groups","在不同年龄段"]],
+ n:"改动：The table → The bar chart（题目是柱状图）；male and female Australian → Australian men and women。"},
+{en:"Overall, men had a higher participation rate than women only in the 15-24 age group, whereas women participated more than men in every age group from 25 to 65 and over.",
+ zh:"总体来看，只有在 15 到 24 岁年龄段男性的参与率高于女性，而从 25 岁到 65 岁及以上的每个年龄段，女性的参与率都高于男性。",
+ v:[["a higher participation rate than","比…更高的参与率",1],["in the 15-24 age group","在 15 到 24 岁年龄组",1],["65 and over","65 岁及以上"]],
+ n:"改动：have → had（过去时）；the sport number is bigger than male 改为 women participated more than men。"},
+{en:"The participation rate for men was highest, at 52.8%, in the youngest age group and fell to its lowest point of 39.5% among those aged 35 to 44.",
+ zh:"男性的参与率在最年轻的年龄组最高，为 52.8%，在 35 到 44 岁人群中降到最低点 39.5%。",
+ v:[["the participation rate for men","男性的参与率"],["fell to its lowest point of","降到最低点",1],["among those aged 35 to 44","在 35 到 44 岁人群中",1]],
+ n:"改动：原句说男性“随年龄增长呈下降趋势”，但后面年龄组又回升了，说法不准确，改成先降后升分两句写。"},
+{en:"It then rose slowly to 43.1% in the 45-54 age group, before reaching 46.7% in the oldest age group.",
+ zh:"之后在 45 到 54 岁年龄组缓慢回升到 43.1%，在最年长的年龄组达到 46.7%。",
+ v:[["rose slowly to","缓慢上升到"],["before reaching","随后达到（reach 不加 at）",1]],
+ n:"改动：a slowly increase → rose slowly；reaching at → reaching。"},
+{en:"In terms of female participation in regular physical activity, there was a rising trend from 47.7% in the 15-24 age group to a peak of 53.3% in the 45-54 age group.",
+ zh:"女性参与规律运动的比例呈上升趋势，从 15 到 24 岁组的 47.7% 升到 45 到 54 岁组的峰值 53.3%。",
+ v:[["In terms of","就…而言（注意 terms 有 s）",1],["a rising trend","上升趋势"],["a peak of","峰值为",1]],
+ n:"改动：In term of → In terms of；there is → there was。"},
+{en:"The figure then fell slightly to 53% among women aged 55 to 64 and dropped further to 47.1% in the oldest group.",
+ zh:"随后这一数据在 55 到 64 岁女性中小幅降到 53%，并在最年长的组进一步降到 47.1%。",
+ v:[["fell slightly to","小幅下降到"],["among women aged 55 to 64","在 55 到 64 岁的女性中",1],["dropped further to","进一步降到",1]],
+ n:"改动：The data then falls → The figure then fell（过去时）；47.1 % 中间不要空格。"}
+];
+const plain=s=>s.replace(/\[\[|\]\]/g,'');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ielts-typing-task1-v1';
+let st={t:{},en:false,zh:false,ci:false};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const list=document.getElementById('list');
+list.innerHTML=S.map((s,i)=>`${s.h?`<h2 class="sec">${esc(s.h)}</h2>${s.q?`<p class="q">${esc(s.q)}</p>`:''}`:''}<section class="card" id="c${i}">
+ <div class="no"><span>第 ${i+1} 句</span><b id="ok${i}"></b></div>
+ <p class="en">${esc(s.en).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>
+ <p class="zh">${esc(s.zh)}</p>
+ <ul class="voc">${s.v.map(w=>`<li class="${w[2]?'key':''}"><b>${esc(w[0])}</b> ${esc(w[1])}</li>`).join('')}</ul>
+ ${s.n?`<p class="note">${esc(s.n)}</p>`:''}
+ <textarea id="t${i}" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="在这里照着上面的英文打字…" aria-label="第 ${i+1} 句打字区"></textarea>
+ <div class="chkline" id="k${i}" aria-hidden="true"></div>
+ <div class="fb" id="f${i}"></div>
+</section>`).join('');
+const same=(a,b)=>st.ci?a.toLowerCase()===b.toLowerCase():a===b;
+function check(i,jump){
+  const tgt=plain(S[i].en),ta=document.getElementById('t'+i),typed=ta.value.replace(/\n/g,' ');
+  let h='',good=0,bad=0;
+  for(let j=0;j<tgt.length;j++){
+    const c=esc(tgt[j]);
+    if(j<typed.length){if(same(typed[j],tgt[j])){good++;h+=`<span class="g">${c}</span>`}else{bad++;h+=`<span class="r">${tgt[j]===' '?'&#9251;':c}</span>`}}
+    else h+=`<span class="${j===typed.length?'c':''}">${c}</span>`;
+  }
+  const extra=Math.max(0,typed.length-tgt.length);
+  document.getElementById('k'+i).innerHTML=h;
+  const done=bad===0&&extra===0&&typed.length===tgt.length;
+  const card=document.getElementById('c'+i);
+  const was=card.classList.contains('done');
+  card.classList.toggle('done',done);
+  document.getElementById('ok'+i).textContent=done?'✓ 全部正确':'';
+  const acc=typed.length?Math.round(good/Math.max(typed.length,1)*100):0;
+  const firstBad=[...typed].findIndex((c,j)=>j<tgt.length&&!same(c,tgt[j]));
+  let msg=typed.length?`进度 ${Math.min(typed.length,tgt.length)}/${tgt.length} · 准确率 ${acc}%`:`共 ${tgt.length} 个字符`;
+  if(bad)msg+=` · <span class="warn">错 ${bad} 处（第一处：第 ${firstBad+1} 个字符，应为 “${tgt[firstBad]===' '?'空格':esc(tgt[firstBad])}”）</span>`;
+  if(extra)msg+=` · <span class="warn">多打了 ${extra} 个字符</span>`;
+  if(done)msg=`<span class="okk">完美！${tgt.length} 个字符全对</span>`;
+  document.getElementById('f'+i).innerHTML=msg+`<button data-r="${i}">重打这句</button>`;
+  if(jump&&done&&!was){const n=document.getElementById('t'+(i+1));if(n){n.focus({preventScroll:true});document.getElementById('c'+(i+1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}}
+  total();
+}
+function total(){
+  const n=document.querySelectorAll('.card.done').length;
+  document.getElementById('mt').style.width=(n/S.length*100)+'%';
+  document.getElementById('st').textContent=n===S.length?'🎉 47 / 47 全部完成！':`${n} / ${S.length} 句完成`;
+}
+S.forEach((s,i)=>{
+  const ta=document.getElementById('t'+i);
+  ta.value=st.t[i]||'';
+  ta.addEventListener('input',()=>{st.t[i]=ta.value;save();check(i,true)});
+  ta.addEventListener('paste',e=>e.preventDefault());
+  ta.addEventListener('drop',e=>e.preventDefault());
+  check(i,false);
+});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r,ta=document.getElementById('t'+i);ta.value='';st.t[i]='';save();check(i,false);ta.focus()});
+const tg=(id,k,cls)=>{const b=document.getElementById(id);const apply=()=>{b.setAttribute('aria-pressed',st[k]);if(cls)document.body.classList.toggle(cls,st[k])};apply();
+  b.addEventListener('click',()=>{st[k]=!st[k];save();apply();if(k==='ci')S.forEach((_,i)=>check(i,false))})};
+tg('bEn','en','hideEn');tg('bZh','zh','hideZh');tg('bCase','ci');
+const rb=document.getElementById('bReset');let arm=0;
+rb.addEventListener('click',()=>{if(!arm){arm=1;rb.textContent='再点一次确认清空';setTimeout(()=>{arm=0;rb.textContent='全部清空'},3000);return}
+  arm=0;rb.textContent='全部清空';st.t={};save();S.forEach((_,i)=>{document.getElementById('t'+i).value='';check(i,false)})});
+}
+</script>
+</body>
+</html>
